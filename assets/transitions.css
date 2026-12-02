@@ -1,0 +1,24 @@
+@view-transition { navigation: auto; }
+::view-transition-group(root){animation-duration:190ms}
+::view-transition-group(project-frame){animation-duration:275ms;animation-timing-function:cubic-bezier(.21,.75,.22,1)}
+::view-transition-image-pair(project-frame){isolation:isolate}
+::view-transition-old(project-frame),::view-transition-new(project-frame){height:100%;width:100%;object-fit:cover}
+.project-flight{position:fixed;inset:0 auto auto 0;z-index:11000;transform-origin:0 0;pointer-events:none;object-fit:cover;margin:0;max-width:none;will-change:transform,opacity}
+.transition-ripple{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10990}
+.portfolio-pointer{position:fixed;top:0;left:0;pointer-events:none;z-index:11500;opacity:0;will-change:transform;transition:opacity 90ms}
+.portfolio-pointer.is-shown{opacity:1}
+.portfolio-dot,.portfolio-ring{position:absolute;top:0;left:0;transform:translate(-50%,-50%);border-radius:50%}
+.portfolio-dot{width:5px;height:5px;background:#ff69b8;outline:1px solid #100c16}
+.portfolio-ring{display:block;box-sizing:border-box;width:15.5px;height:15.5px;border:1px solid #b78cff;outline:1px solid #100c16;color:transparent;font:600 0/1 Arial,"Microsoft YaHei",sans-serif;transition:width .15s,height .15s,background .15s}
+.portfolio-pointer.is-view .portfolio-ring{width:23px;height:23px;background:#ff69b81a;border-color:#ffc5e8}
+.portfolio-pointer.is-view .portfolio-ring::after{content:"查看";position:absolute;left:calc(100% + 5px);top:50%;transform:translateY(-50%);padding:4px 6px;color:#f8f0ff;background:#21172c;border:1px solid #b78cff;border-radius:3px;font-size:11px;white-space:nowrap}
+.portfolio-pointer-ready[data-pointer-active],.portfolio-pointer-ready[data-pointer-active] :is(a,button,summary,[data-magnetic],[data-image]){cursor:none}
+.portfolio-pointer-ready :is(input,textarea,[contenteditable="true"]){cursor:text}
+[data-magnetic]{transition:translate 260ms cubic-bezier(.2,1.6,.48,1)}
+[data-magnetic]:focus-visible{outline-color:#b78cff}
+@media(pointer:coarse),(hover:none){.portfolio-pointer{display:none}}
+@media(prefers-reduced-motion:reduce){
+ ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:0s!important}
+ .portfolio-pointer,.project-flight,.transition-ripple{display:none!important}
+ [data-magnetic]{transition:none;translate:none!important}
+}

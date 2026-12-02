@@ -1,0 +1,18 @@
+.arch-route-list{gap:3px;border:0;background:transparent;perspective:none}
+.arch-route-list>.arch-route{
+  --j-top:#48233c;--j-main:#32192f;--j-base:#220f23;--j-edge:#a875a1;
+  border-radius:8px;transform:none;transition:none
+}
+.arch-route-list>.arch-route:nth-child(1){--j-top:#d6baff;--j-main:#b797f2;--j-base:#9b79cf;--j-edge:#e8d7ff}
+.arch-route-list>.arch-route:nth-child(2){--j-top:#60364c;--j-main:#3b2236;--j-base:#30152c;--j-edge:#a87396}
+.arch-route-list>.arch-route:nth-child(3){--j-top:#534066;--j-main:#352941;--j-base:#271e33;--j-edge:#967eac}
+.arch-route-list>.arch-route:nth-child(4){--j-top:#ffadd7;--j-main:#f478ba;--j-base:#d25c9c;--j-edge:#ffc7e6}
+.arch-route-list>.arch-route:nth-child(5){--j-top:#48315d;--j-main:#302039;--j-base:#21172c;--j-edge:#9773b0}
+.arch-route-list>.arch-route:nth-child(6){--j-top:#62495b;--j-main:#463044;--j-base:#322236;--j-edge:#aa84a4}
+.arch-route.has-jelly,.arch-route.has-jelly:hover{background:transparent;overflow:visible}
+.arch-route.has-jelly::before{display:none}
+.arch-route .jelly-skin{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:-1}
+.arch-route.has-jelly:focus-visible{outline:2px solid #ffb4e3;outline-offset:-2px}
+.arch-route.has-jelly .arch-pictogram{--glyph-paper:var(--j-main)}
+.arch-route.has-jelly:active .arch-pictogram{transform:translateY(1px) scale(.98,1.02)}
+@media(prefers-reduced-motion:reduce){.arch-route.has-jelly:active .arch-pictogram{transform:none}}

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN" data-type="service">
+<head><link rel="stylesheet" href="assets/transitions.css"><script src="assets/transitions.js"></script><script defer src="assets/catalogue.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100c16"><meta name="page-type" content="service"><meta name="site-kind" content="other">
+<title>王嘉睿 Wang Jiarui · 数字媒体艺术作品集 2026</title>
+<meta name="description" content="王嘉睿的数字媒体艺术作品集。查看账号内容运营、TVC 拍剪宣传片、AI 叙事影像、交互与游戏、造型基础课与兴趣尝试及个人简历。">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/portrait-cutout.webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/front.css"><link rel="stylesheet" href="assets/archive.css"><link rel="stylesheet" href="assets/boot.css">
+<script defer src="assets/boot.js"></script><script defer src="assets/motion-lib.js"></script><script defer src="assets/site.js"></script><script defer src="assets/front.js"></script><script defer src="assets/portrait-scene.js"></script><script defer src="assets/archive.js"></script>
+<link rel="stylesheet" href="assets/jelly.css"><script defer src="assets/jelly.js"></script>
+<link rel="stylesheet" href="assets/volume-keys.css"><script defer src="assets/volume-keys.js"></script>
+</head>
+<body class="front">
+<dialog id="portfolio-boot" class="portfolio-boot" aria-label="正在载入王嘉睿作品集" tabindex="-1">
+  <div class="boot-frame">
+    <div class="boot-mast"><span>王嘉睿作品集</span><span>2026</span></div>
+    <div class="boot-center">
+      <div class="boot-type" aria-label="WJR"><span aria-hidden="true">WJR</span><b aria-hidden="true">WJR</b></div>
+      <div class="boot-meter" role="progressbar" aria-label="载入进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="boot-count" aria-hidden="true"><span>000</span><small>%</small></div>
+        <div class="boot-track" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+    <div class="boot-foot"><span>LOADING</span><button type="button" data-boot-skip>跳过 <svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 7 7-7 7m7-14 7 7-7 7"/></svg></button></div>
+  </div>
+</dialog>
+<script>
+(() => {
+  const root = document.documentElement;
+  const curtain = document.getElementById("portfolio-boot");
+  // Keeps the page usable even when the deferred controller cannot load.
+  function enter() {
+    if (root.dataset.portfolioEntered === "true") return;
+    if (curtain.open) curtain.close();
+    root.removeAttribute("data-portfolio-booting");
+    root.dataset.portfolioEntered = "true";
+    window.dispatchEvent(new Event("portfolio:entered"));
+  }
+  curtain.addEventListener("portfolio:finish", enter, {once:true});
+  curtain.addEventListener("cancel", e => { e.preventDefault(); enter(); });
+  curtain.querySelector("[data-boot-skip]").addEventListener("click", enter);
+  window.addEventListener("pagehide", enter, {once:true});
+  if (!curtain.showModal || matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      performance.getEntriesByType("navigation")[0]?.type === "back_forward") {
+    enter(); return;
+  }
+  curtain.dataset.start = String(performance.now());
+  root.setAttribute("data-portfolio-booting","");
+  curtain.showModal();
+  curtain.focus({preventScroll:true});
+  const watchdog = setTimeout(enter,1350);
+  window.addEventListener("portfolio:entered", () => clearTimeout(watchdog), {once:true});
+})();
+</script>
+
+<div data-site-header data-root=""></div>
+<main id="main">
+<section class="front-cover" aria-label="王嘉睿的作品集封面">
+  <div class="cover-stage site-wrap">
+    <div class="cover-copy">
+      <div class="cover-title-meta"><span class="cover-dash"></span>个人作品集 <span lang="en">PORTFOLIO / 2026</span></div>
+      <h1 class="cover-title" aria-label="王嘉睿 Wang Jiarui"><span class="cover-line"><span data-split>WANG</span></span><span class="cover-line"><span data-split>JIARUI</span><i aria-hidden="true">.</i></span></h1>
+      <div class="cover-identity"><strong>王嘉睿</strong><span>数字媒体艺术<br><small lang="en">DIGITAL MEDIA ART</small></span></div>
+      <div class="cover-actions"><button class="cover-cta" type="button" data-show-directory aria-controls="portrait-directory" data-magnetic>作品目录 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="portrait-stage">
+      <div class="portrait-mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <nav id="portrait-directory" class="portrait-directory" aria-label="封面作品目录" inert aria-hidden="true">
+        <div class="pd-head"><h2>作品目录</h2><button class="pd-reset" type="button" data-reset-portrait><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 1 6m-1-5V5m0 7h7"/></svg>还原人像</button></div>
+        <a class="pd-folder pd-social" href="cat-social.html"><span aria-hidden="true" class="pd-folder-back"></span><span aria-hidden="true" class="pd-folder-cover"></span><svg aria-hidden="true" focusable="false" class="pd-folder-mark" viewBox="0 0 80 72"><use href="#route-glyph-social"/></svg><span class="pd-folder-label">账号内容运营</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></i></a>
+        <a class="pd-folder pd-film" href="cat-tvc.html"><span aria-hidden="true" class="pd-folder-back"></span><span aria-hidden="true" class="pd-folder-cover"></span><svg aria-hidden="true" focusable="false" class="pd-folder-mark" viewBox="0 0 80 72"><use href="#route-glyph-film"/></svg><span class="pd-folder-label">TVC 拍剪宣传片</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></i></a>
+        <a class="pd-folder pd-story" href="cat-ai.html"><span aria-hidden="true" class="pd-folder-back"></span><span aria-hidden="true" class="pd-folder-cover"></span><svg aria-hidden="true" focusable="false" class="pd-folder-mark" viewBox="0 0 80 72"><use href="#route-glyph-story"/></svg><span class="pd-folder-label">AI 叙事影像</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></i></a>
+        <a class="pd-folder pd-game" href="cat-interactive.html"><span aria-hidden="true" class="pd-folder-back"></span><span aria-hidden="true" class="pd-folder-cover"></span><svg aria-hidden="true" focusable="false" class="pd-folder-mark" viewBox="0 0 80 72"><use href="#route-glyph-game"/></svg><span class="pd-folder-label">交互与游戏</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></i></a>
+        <a class="pd-folder pd-art" href="cat-art.html"><span aria-hidden="true" class="pd-folder-back"></span><span aria-hidden="true" class="pd-folder-cover"></span><svg aria-hidden="true" focusable="false" class="pd-folder-mark" viewBox="0 0 80 72"><use href="#route-glyph-art"/></svg><span class="pd-folder-label">造型基础课与兴趣尝试</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></i></a>
+        <a class="pd-folder pd-resume" href="resume.html"><span aria-hidden="true" class="pd-folder-back"></span><span aria-hidden="true" class="pd-folder-cover"></span><svg aria-hidden="true" focusable="false" class="pd-folder-mark" viewBox="0 0 80 72"><use href="#route-glyph-resume"/></svg><span class="pd-folder-label">个人简历</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></i></a>
+      </nav>
+      <div class="portrait-field"><img class="portrait-still" data-boot-portrait src="assets/portrait-cutout.webp" width="600" height="900" alt="王嘉睿的生活照"><canvas class="portrait-canvas" aria-hidden="true"></canvas></div>
+      <button class="portrait-trigger" type="button" aria-label="散开人像，打开作品目录" aria-controls="portrait-directory" title="打开作品目录"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 3 6.5 17 2.5-7 7-2.5z"/></svg>打开目录</span></button>
+    </div>
+  </div>
+  <div class="cover-bottom site-wrap"><div class="cover-school"><i></i>海南 · 三亚 <span>/</span> 三亚学院 · 2024—2028</div>
+    <a href="#entries" class="cover-scroll">浏览全部作品 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
+  </div>
+</section>
+<section id="entries" class="arch-home-directory"><div class="arch-shell">
+<div class="arch-home-intro"><div><h2>六条路径<span lang="en">Index</span></h2></div><p>每一类点进去是项目介绍，以及对应作品集的完整查看入口。</p></div>
+<svg class="arch-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="route-glyph-resume" viewBox="0 0 80 72">
+    <path class="glyph-accent" d="M9 18h21l6 6h33v33H9z"/>
+    <g transform="rotate(-7 40 37)">
+      <path class="glyph-paper" d="M15 20h52v38H15z"/>
+      <path d="M15 20h52v38H15zM38 26v25M44 31h14m-14 7h17m-17 7h11"/>
+      <circle class="glyph-ink" cx="26" cy="33" r="4.7"/>
+      <path class="glyph-ink" d="M19 48c0-4.7 3.2-7.3 7-7.3s7.3 2.6 7.3 7.3z"/>
+    </g>
+  </symbol>
+  <symbol id="route-glyph-social" viewBox="0 0 80 72">
+    <path class="glyph-accent" d="M30 28h32a5 5 0 0 1 5 5v16a5 5 0 0 1-5 5h-3l3 8-13-8H30a5 5 0 0 1-5-5V33a5 5 0 0 1 5-5z"/>
+    <path class="glyph-paper" d="M14 13h34a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H28l-13 8 2-8h-3a6 6 0 0 1-6-6V19a6 6 0 0 1 6-6z"/>
+    <path d="M14 13h34a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H28l-13 8 2-8h-3a6 6 0 0 1-6-6V19a6 6 0 0 1 6-6z"/>
+    <g class="glyph-ink"><circle cx="21" cy="29" r="2.8"/><circle cx="31" cy="29" r="2.8"/><circle cx="41" cy="29" r="2.8"/></g>
+  </symbol>
+  <symbol id="route-glyph-film" viewBox="0 0 80 72">
+    <path class="glyph-accent" d="M12 34h54v25H12z"/>
+    <path d="M12 34h54v25H12zM12 42h54m-45 9h18m5 0h9"/>
+    <g transform="rotate(-13 12 33)">
+      <path class="glyph-ink" d="M11 21h54v10H11z"/>
+      <path class="glyph-stripe" d="m20 31 7-10m6 10 7-10m6 10 7-10"/>
+    </g>
+    <circle class="glyph-ink" cx="15" cy="36" r="3"/>
+  </symbol>
+  <symbol id="route-glyph-story" viewBox="0 0 80 72">
+    <path class="glyph-accent" d="m18 16 48 6-5 36-48-6z"/>
+    <path class="glyph-paper" d="M9 22h47v34H9z"/>
+    <path d="M9 22h47v34H9zM14 49l10-10 6 6 7-9 13 13"/>
+    <circle class="glyph-ink" cx="22" cy="32" r="3.4"/>
+    <path class="glyph-ink" d="M62 7c1 7 3.5 9.5 10 11-6.5 1.5-9 4.5-10 11-1.3-6.5-4-9.5-10-11 6-1.5 8.7-4 10-11z"/>
+  </symbol>
+  <symbol id="route-glyph-game" viewBox="0 0 80 72">
+    <path d="M41 23v-5c0-4 2.5-6 7-6h6"/>
+    <path class="glyph-accent" d="M24 24h29c6 0 10 5 12 12l4 15c1.7 7-4.5 11-9.5 6l-9-9H29l-8.5 9c-5.5 5.5-12.5 1-10-6l4.5-15c2-7 4-12 9-12z"/>
+    <path d="M24 24h29c6 0 10 5 12 12l4 15c1.7 7-4.5 11-9.5 6l-9-9H29l-8.5 9c-5.5 5.5-12.5 1-10-6l4.5-15c2-7 4-12 9-12z"/>
+    <path class="glyph-ink" d="M25 30h4v5h5v4h-5v5h-4v-5h-5v-4h5z"/>
+    <g class="glyph-ink"><circle cx="50" cy="39" r="2.5"/><circle cx="57" cy="33" r="2.5"/></g>
+  </symbol>
+  <symbol id="route-glyph-art" viewBox="0 0 80 72">
+    <path class="glyph-accent" d="M10 45h32v14H10z"/>
+    <path d="M9 59h32m7 0h5"/>
+    <g transform="rotate(37 42 34)">
+      <path class="glyph-paper" d="M36 10h13v35l-6.5 15L36 45z"/>
+      <path d="M36 10h13v35l-6.5 15L36 45zM36 17h13m-13 28 6.5-3 6.5 3m-6.5-3V17"/>
+      <path class="glyph-ink" d="m39.7 53.5 5.6-.1-2.8 6.6z"/>
+    </g>
+  </symbol>
+</svg>
+<div class="arch-route-list"><a class="arch-route" href="resume.html">
+    <span class="arch-route-number">01</span>
+    <svg class="arch-pictogram" aria-hidden="true" focusable="false" viewBox="0 0 80 72"><use href="#route-glyph-resume"/></svg>
+    <div class="arch-route-name"><h3>个人简历</h3><span lang="en">Résumé</span></div>
+    <p>教育、实习、技能与联系方式。</p><span class="arch-route-arrow"><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a><a class="arch-route" href="cat-social.html">
+    <span class="arch-route-number">02</span>
+    <svg class="arch-pictogram" aria-hidden="true" focusable="false" viewBox="0 0 80 72"><use href="#route-glyph-social"/></svg>
+    <div class="arch-route-name"><h3>账号内容运营</h3><span lang="en">Social Media</span></div>
+    <p>抖音「江染想买车」总播放量 451,831；小红书「江染的观影日记」累计浏览 565,892。</p><span class="arch-route-arrow"><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a><a class="arch-route" href="cat-tvc.html">
+    <span class="arch-route-number">03</span>
+    <svg class="arch-pictogram" aria-hidden="true" focusable="false" viewBox="0 0 80 72"><use href="#route-glyph-film"/></svg>
+    <div class="arch-route-name"><h3>TVC 拍剪宣传片</h3><span lang="en">Brand Film</span></div>
+    <p>芯位人工智能学院《破界·启航》六职一手；三亚学院形象片三支对照。</p><span class="arch-route-arrow"><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a><a class="arch-route" href="cat-ai.html">
+    <span class="arch-route-number">04</span>
+    <svg class="arch-pictogram" aria-hidden="true" focusable="false" viewBox="0 0 80 72"><use href="#route-glyph-story"/></svg>
+    <div class="arch-route-name"><h3>AI 叙事影像</h3><span lang="en">AI Narrative</span></div>
+    <p>《不信命》137 镜年代片、《苦艾酒的保质期》120 镜、《爱在海棠》162 镜。跨镜一致性是工程问题。</p><span class="arch-route-arrow"><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a><a class="arch-route" href="cat-interactive.html">
+    <span class="arch-route-number">05</span>
+    <svg class="arch-pictogram" aria-hidden="true" focusable="false" viewBox="0 0 80 72"><use href="#route-glyph-game"/></svg>
+    <div class="arch-route-name"><h3>交互与游戏</h3><span lang="en">Interactive</span></div>
+    <p>极氪 3D 展厅、竹景咖啡 3D 街区、《南海渔火》《醇享》可玩网页、已上线的圣诞日历、《故居归途》4C 游戏。</p><span class="arch-route-arrow"><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a><a class="arch-route" href="cat-art.html">
+    <span class="arch-route-number">06</span>
+    <svg class="arch-pictogram" aria-hidden="true" focusable="false" viewBox="0 0 80 72"><use href="#route-glyph-art"/></svg>
+    <div class="arch-route-name"><h3>造型基础课与兴趣尝试</h3><span lang="en">Foundation</span></div>
+    <p>素描、色彩写生、摄影、3D 雕刻与手工。</p><span class="arch-route-arrow"><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a></div></div></section>
+<section id="frames" class="arch-frames"><div class="arch-shell"><div class="arch-home-intro"><div><h2>作品选页<span lang="en">Selected Frames</span></h2></div><span class="arch-sheet-count">21 / 2026</span></div>
+<div class="arch-sheet-tools"><div class="arch-filters" role="group" aria-label="按分类筛选作品画面"><button type="button" data-frame-filter="all" aria-pressed="true">全部 <small>21</small></button><button type="button" data-frame-filter="social" aria-pressed="false">内容运营</button><button type="button" data-frame-filter="tvc" aria-pressed="false">宣传片</button><button type="button" data-frame-filter="ai" aria-pressed="false">AI 影像</button><button type="button" data-frame-filter="interactive" aria-pressed="false">交互游戏</button><button type="button" data-frame-filter="art" aria-pressed="false">造型</button></div>
+<div class="arch-sheet-pager"><button type="button" data-frame-prev aria-label="上一页画面" title="上一页画面"><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><span data-frame-count aria-live="polite"></span><button type="button" data-frame-next aria-label="下一页画面" title="下一页画面"><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button></div></div>
+<div class="arch-contact-grid" tabindex="0" aria-label="横向浏览精选画面" role="region"><a class="arch-contact-frame" href="cat-ai.html#haitang" data-frame="ai"><div class="arch-frame-picture"><img src="assets/work/haitang-2.jpg" width="1344" height="768" alt="爱在海棠" loading="lazy" decoding="async"></div><span><b>爱在海棠</b><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a><a class="arch-contact-frame" href="cat-tvc.html#sanya" data-frame="tvc"><div class="arch-frame-picture"><img src="assets/work/sanya-1.jpg" width="1400" height="793" alt="三亚学院宣传片 · 产线镜头" loading="lazy" decoding="async"></div><span><b>三亚学院宣传片 · 产线镜头</b><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a><a class="arch-contact-frame" href="cat-interactive.html#coffee" data-frame="interactive"><div class="arch-frame-picture"><img src="assets/work/coffee-2.jpg" width="1280" height="720" alt="醇享" loading="lazy" decoding="async"></div><span><b>醇享</b><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a><a class="arch-contact-frame" href="cat-tvc.html#xinwei" data-frame="tvc"><div class="arch-frame-picture"><img src="assets/work/xinwei-1.jpg" width="960" height="392" alt="破界 · 启航" loading="lazy" decoding="async"></div><span><b>破界 · 启航</b><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a><a class="arch-contact-frame" href="cat-interactive.html#gujug" data-frame="interactive"><div class="arch-frame-picture"><img src="assets/work/gujug-1.jpg" width="1400" height="887" alt="故居归途" loading="lazy" decoding="async"></div><span><b>故居归途</b><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a><a class="arch-contact-frame" href="cat-art.html#photography" data-frame="art"><div class="arch-frame-picture"><img src="assets/work/art-2.jpg" width="900" height="502" alt="造型基础" loading="lazy" decoding="async"></div><span><b>造型基础</b><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a><a class="arch-contact-frame" href="cat-interactive.html#nanhai" data-frame="interactive"><div class="arch-frame-picture"><img src="assets/work/nanhai-2.jpg" width="768" height="512" alt="南海渔火" loading="lazy" decoding="async"></div><span><b>南海渔火</b><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a><a class="arch-contact-frame" href="cat-ai.html#absinthe" data-frame="ai"><div class="arch-frame-picture"><img src="assets/work/absinthe-1.jpg" width="1100" height="619" alt="苦艾酒的保质期" loading="lazy" decoding="async"></div><span><b>苦艾酒的保质期</b><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a><a class="arch-contact-frame" href="cat-tvc.html#kuayue" data-frame="tvc"><div class="arch-frame-picture"><img src="assets/work/kuayue-2.jpg" width="960" height="544" alt="跨越山海 · 闪耀世界" loading="lazy" decoding="async"></div><span><b>跨越山海 · 闪耀世界</b><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a><a class="arch-contact-frame" href="cat-social.html#xiaohongshu" data-frame="social"><div class="arch-frame-picture"><img src="assets/metric-xhs-1.svg" width="960" height="540" alt="江染的观影日记" loading="lazy" decoding="async"></div><span><b>江染的观影日记</b><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a><a class="arch-contact-frame" href="cat-tvc.html#xinwei" data-frame="tvc"><div class="arch-frame-picture"><img src="assets/work/xinwei-2.jpg" width="960" height="392" alt="破界 · 启航" loading="lazy" decoding="async"></div><span><b>破界 · 启航</b><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a><a class="arch-contact-frame" href="cat-ai.html#absinthe" data-frame="ai"><div class="arch-frame-picture"><img src="assets/work/absinthe-2.jpg" width="1024" height="576" alt="苦艾酒的保质期" loading="lazy" decoding="async"></div><span><b>苦艾酒的保质期</b><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a><a class="arch-contact-frame" href="cat-interactive.html#gujug" data-frame="interactive"><div class="arch-frame-picture"><img src="assets/work/gujug-2.jpg" width="1400" height="787" alt="故居归途" loading="lazy" decoding="async"></div><span><b>故居归途</b><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a><a class="arch-contact-frame" href="cat-tvc.html#sanya" data-frame="tvc"><div class="arch-frame-picture"><img src="assets/work/sanya-2.jpg" width="960" height="544" alt="三亚学院宣传片" loading="lazy" decoding="async"></div><span><b>三亚学院宣传片</b><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a><a class="arch-contact-frame" href="cat-ai.html#haitang" data-frame="ai"><div class="arch-frame-picture"><img src="assets/work/haitang-1.jpg" width="1344" height="768" alt="爱在海棠" loading="lazy" decoding="async"></div><span><b>爱在海棠</b><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a><a class="arch-contact-frame" href="cat-social.html#douyin" data-frame="social"><div class="arch-frame-picture"><img src="assets/metric-douyin-1.svg" width="960" height="540" alt="江染想买车" loading="lazy" decoding="async"></div><span><b>江染想买车</b><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a><a class="arch-contact-frame" href="cat-tvc.html#kuayue" data-frame="tvc"><div class="arch-frame-picture"><img src="assets/work/kuayue-1.jpg" width="960" height="544" alt="跨越山海 · 闪耀世界" loading="lazy" decoding="async"></div><span><b>跨越山海 · 闪耀世界</b><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a><a class="arch-contact-frame" href="cat-interactive.html#coffee" data-frame="interactive"><div class="arch-frame-picture"><img src="assets/work/coffee-1.jpg" width="1344" height="768" alt="醇享" loading="lazy" decoding="async"></div><span><b>醇享</b><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a><a class="arch-contact-frame" href="cat-interactive.html#nanhai" data-frame="interactive"><div class="arch-frame-picture"><img src="assets/work/nanhai-1.jpg" width="768" height="512" alt="南海渔火" loading="lazy" decoding="async"></div><span><b>南海渔火</b><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a><a class="arch-contact-frame" href="cat-art.html#drawing" data-frame="art"><div class="arch-frame-picture"><img src="assets/work/art-1.jpg" width="757" height="900" alt="造型基础" loading="lazy" decoding="async"></div><span><b>造型基础</b><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a><a class="arch-contact-frame" href="cat-social.html#xiaohongshu" data-frame="social"><div class="arch-frame-picture"><img src="assets/metric-xhs-2.svg" width="960" height="540" alt="江染的观影日记" loading="lazy" decoding="async"></div><span><b>江染的观影日记</b><svg class="arch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a></div></div></section>
+<section class="front-about" id="about"><div class="site-wrap front-about-grid"><div class="about-heading"><h2>关于我</h2><span lang="en">Profile</span></div><div class="about-copy">
+  <p>在鲁迅美术学院附中画了四年素描与色彩，现在在三亚学院学数字媒体艺术。</p>
+  <p>我做的事大多是一个人走完全流程：写脚本、画分镜、拍摄、剪辑，或者用 AI 把画面生成出来，再自己写代码让它能玩。<em>比起「会用什么软件」，我更在意这件事最后能不能落地。</em></p>
+  <dl class="front-facts"><div><dt>作品</dt><dd>14<small>件</small></dd></div><div><dt>AI 生成</dt><dd>419<small>镜</small></dd></div><div><dt>两账号累计浏览与播放</dt><dd>100<small>万+</small></dd></div><div><dt>一手完成的品牌片</dt><dd>6<small>职</small></dd></div></dl>
+  <a class="about-resume" href="resume.html">查看个人简历 <span aria-hidden="true">↗</span></a>
+</div></div></section>
+</main>
+<div data-site-footer data-root=""></div>
+
+</body></html>

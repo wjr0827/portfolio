@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>苦艾酒的保质期 · 王嘉睿 · AI 短片作品集</title>
+<meta name="description" content="一部 7 分 21 秒的 AI 短片：17 场、120 个镜头，全部由提示词生成。编剧、分镜、提示词工程、质检、剪辑，一个人，一台 16GB 的机器。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0B'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23C9A227'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0A0A0B;
+  --bg2:#0E0E0F;
+  --panel:#111112;
+  --cream:#E8DCC8;
+  --gold:#C9A227;
+  --body:#A9A294;
+  --text:#C6BDA9;
+  --dim:#8A857B;
+  --mute:#5C5851;
+  --absinthe:#A9C98B;
+  --line:rgba(232,220,200,.10);
+  --line2:rgba(232,220,200,.18);
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono","Cascadia Mono","Consolas","SF Mono",monospace;
+  --max:1360px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--body);
+  font-family:var(--sans);font-size:16px;line-height:1.9;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+  background:
+    radial-gradient(120% 90% at 50% 0%,rgba(201,162,39,.05),transparent 60%),
+    radial-gradient(100% 80% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(201,162,39,.28);color:#fff}
+
+/* ---------- 顶部条 ---------- */
+.topbar{
+  position:fixed;top:0;left:0;right:0;height:54px;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(16px,3.4vw,44px);
+  background:linear-gradient(180deg,rgba(10,10,11,.92),rgba(10,10,11,.55) 70%,transparent);
+  backdrop-filter:blur(8px);
+}
+.brand{font-family:var(--serif);font-size:15px;letter-spacing:.14em;color:var(--cream)}
+.brand span{color:var(--mute);margin-left:10px;font-size:12px;letter-spacing:.2em;font-family:var(--sans)}
+.top-index{font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--dim)}
+.top-index b{color:var(--gold);font-weight:400}
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,#8a6f1d,var(--gold));z-index:41;transition:width .15s linear}
+
+/* ---------- 侧边导航 ---------- */
+.dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:35;display:flex;flex-direction:column;gap:14px}
+.dots a{position:relative;width:8px;height:8px;border-radius:50%;border:1px solid var(--line2);transition:.3s;display:block}
+.dots a::after{
+  content:attr(data-t);position:absolute;right:18px;top:50%;transform:translateY(-50%);
+  font-size:11px;letter-spacing:.12em;color:var(--dim);white-space:nowrap;opacity:0;transition:.25s;pointer-events:none;
+}
+.dots a:hover::after{opacity:1}
+.dots a:hover{border-color:var(--gold)}
+.dots a.on{background:var(--gold);border-color:var(--gold);box-shadow:0 0 12px rgba(201,162,39,.5)}
+
+/* ---------- 通用 ---------- */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,56px);position:relative;z-index:3}
+.problem>*,.tools>*,.qc-bottom>*,.prompt>*,.refgrid>*,.case>*,.site>*,.site-stats>*,.review>*,.specs>*,.notes3>*{min-width:0}
+pre{max-width:100%}
+section{position:relative;padding:clamp(72px,9vw,132px) 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:none}
+.kicker{
+  font-size:12px;letter-spacing:.3em;color:var(--gold);margin:0 0 18px;font-weight:500;
+  display:flex;align-items:center;gap:14px;
+}
+.kicker::before{content:"";width:26px;height:1px;background:var(--gold);opacity:.7}
+h2{
+  font-family:var(--serif);font-weight:400;color:var(--cream);
+  font-size:clamp(30px,3.7vw,54px);line-height:1.28;margin:0 0 22px;letter-spacing:.01em;
+}
+.lede{font-size:clamp(15px,1.25vw,18px);line-height:1.95;color:var(--text);max-width:62ch;margin:0 0 8px}
+.note{font-size:13.5px;color:var(--mute);line-height:1.8;margin:0}
+.small{font-size:12.5px;color:var(--mute);letter-spacing:.04em}
+.rule{height:1px;background:var(--line);margin:44px 0}
+mark{background:none;color:var(--absinthe)}
+code{font-family:var(--mono);font-size:.92em;color:#BFC6B4;word-break:break-word}
+.pair figcaption{font-size:11.5px}
+
+figure{margin:0}
+figure img{
+  width:100%;height:auto;display:block;border:1px solid rgba(232,220,200,.12);
+  background:#0d0d0e;transition:transform .6s cubic-bezier(.2,.7,.2,1),border-color .4s;
+  cursor:zoom-in;
+}
+figure:hover img{transform:scale(1.012);border-color:rgba(201,162,39,.35)}
+figcaption{font-size:12px;color:var(--mute);letter-spacing:.06em;margin-top:10px;line-height:1.7}
+
+/* 入场 */
+[data-r]{opacity:0;transform:translateY(20px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+[data-r].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  [data-r]{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:0;border-top:none;overflow:hidden}
+.hero-bg{position:absolute;inset:0 0 0 30%;z-index:0}
+.hero-bg img,.hero-bg video{width:100%;height:100%;object-fit:cover;object-position:64% 44%;filter:saturate(.92) contrast(1.02)}
+.hero-bg video{display:block;background:#0A0A0B}
+.hero-bg::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 90% at 70% 45%,transparent 40%,rgba(6,6,7,.55) 100%)}
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,#0A0A0B 0%,rgba(10,10,11,.92) 18%,rgba(10,10,11,.35) 52%,rgba(10,10,11,.15) 100%),
+             linear-gradient(0deg,#0A0A0B 0%,transparent 35%);
+}
+.hero-inner{position:relative;z-index:3;width:100%;max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.eyebrow{font-size:12px;letter-spacing:.36em;color:var(--gold);margin:0 0 26px}
+.hero h1{
+  font-family:var(--serif);font-weight:400;color:var(--cream);
+  font-size:clamp(56px,8.6vw,132px);line-height:1.03;margin:0;letter-spacing:.01em;
+}
+.hero-sub{margin:26px 0 0;font-size:clamp(15px,1.5vw,22px);color:var(--dim);letter-spacing:.06em}
+.hero-stats{display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,66px);margin:clamp(40px,6vw,74px) 0 0}
+.hero-stats div{min-width:80px}
+.hero-stats b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,52px);color:var(--cream);line-height:1.1}
+.hero-stats span{font-size:12px;letter-spacing:.22em;color:var(--mute)}
+.hero-foot{display:flex;flex-wrap:wrap;align-items:center;gap:26px;margin-top:clamp(38px,5vw,60px)}
+.hero-by{font-size:14px;letter-spacing:.12em;color:var(--dim);margin:0}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border:1px solid var(--line2);
+  font-size:13px;letter-spacing:.14em;color:var(--cream);background:transparent;cursor:pointer;
+  transition:.35s;font-family:var(--sans);
+}
+.btn:hover{border-color:var(--gold);color:#fff;background:rgba(201,162,39,.08)}
+.btn.gold{border-color:rgba(201,162,39,.55);color:var(--gold)}
+.btn.gold:hover{background:var(--gold);color:#12100a}
+.scroll-cue{
+  position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:4;
+  font-size:11px;letter-spacing:.28em;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.scroll-cue i{display:block;width:1px;height:34px;background:linear-gradient(180deg,var(--gold),transparent);animation:drop 2.4s infinite}
+@keyframes drop{0%{opacity:0;transform:scaleY(.2)}40%{opacity:1}100%{opacity:0;transform:scaleY(1)}}
+
+/* ---------- 01 题目 ---------- */
+.problem{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.2fr);gap:clamp(36px,5vw,84px)}
+.problem h2{font-size:clamp(34px,4.6vw,66px);line-height:1.18;margin-bottom:26px}
+.pull{
+  margin:34px 0 0;padding-left:20px;border-left:2px solid var(--gold);
+  font-size:clamp(16px,1.45vw,20px);line-height:1.85;color:var(--absinthe);
+}
+.pull em{font-style:normal;color:var(--cream)}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.2vw,34px)}
+.tool{border-top:1px solid var(--line2);padding-top:18px}
+.tool h3{font-family:var(--serif);font-weight:400;font-size:17px;color:var(--cream);margin:0 0 18px;letter-spacing:.04em}
+.tool dl{margin:0}
+.tool dt{font-size:13.5px;color:var(--gold);letter-spacing:.04em;margin-top:18px}
+.tool dd{margin:4px 0 0;font-size:13.5px;line-height:1.8;color:var(--body)}
+.tool:nth-child(1){border-top-color:rgba(201,162,39,.75)}
+.tool:nth-child(2){border-top-color:rgba(201,162,39,.32)}
+.tool:nth-child(3){border-top-color:rgba(169,201,139,.38)}
+
+.specs{
+  margin-top:clamp(44px,5vw,70px);background:var(--bg2);border-top:1px solid var(--line2);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+}
+.spec{padding:26px clamp(16px,2.2vw,32px);border-left:1px solid var(--line)}
+.spec:first-child{border-left:none}
+.spec .lab{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.24em;color:var(--mute)}
+.spec .lab b{color:var(--gold);font-weight:400;letter-spacing:.06em}
+.spec .model{display:block;font-family:var(--mono);font-size:14px;color:var(--absinthe);margin:10px 0 6px;letter-spacing:.01em;word-break:break-all}
+.spec .par{font-size:13px;color:var(--body);line-height:1.7}
+.footnote{font-size:13px;color:var(--mute);margin-top:26px;line-height:1.8}
+
+/* ---------- 02 剧本 ---------- */
+.write{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(30px,4vw,60px);margin-top:42px;align-items:start}
+.rules{margin:0}
+.rule-item{display:flex;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.rule-item:first-child{border-top:none;padding-top:0}
+.rule-item .rn{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em;padding-top:5px}
+.rule-item h4{margin:0 0 6px;font-size:15.5px;font-weight:500;color:var(--cream);letter-spacing:.05em}
+.rule-item p{margin:0;font-size:13.5px;line-height:1.85;color:var(--body)}
+.quotecard{border-left:2px solid var(--gold);padding:4px 0 4px 22px}
+.quotecard p{margin:0 0 12px;font-family:var(--serif);font-size:clamp(17px,1.6vw,21px);line-height:1.9;color:var(--cream)}
+.quotecard p.dim{color:var(--body);font-family:var(--sans);font-size:14px;line-height:1.9}
+.quotecard cite{display:block;font-style:normal;font-size:11.5px;letter-spacing:.18em;color:var(--mute);margin-top:16px}
+
+.script-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,26px);margin-top:clamp(36px,4.4vw,56px)}
+.script{background:#0d0e0c;border:1px solid rgba(232,220,200,.12);padding:clamp(18px,2.2vw,30px);display:flex;flex-direction:column}
+.script .sh{font-size:11px;letter-spacing:.22em;color:var(--gold);margin:0 0 4px}
+.script .sn{font-family:var(--serif);font-size:15px;color:var(--dim);margin:0 0 18px;letter-spacing:.04em}
+.script p{margin:0 0 12px;font-size:14px;line-height:2;color:var(--text)}
+.script .d{display:flex;gap:12px;margin:12px 0}
+.script .d b{flex:0 0 auto;font-weight:400;color:var(--gold);font-size:14px;letter-spacing:.06em}
+.script .d span{color:var(--cream);font-size:14px;line-height:1.9}
+.script .d em{font-style:normal;color:var(--mute);font-size:12.5px}
+.script .cue{color:var(--mute);font-size:12px;letter-spacing:.12em;margin:16px 0 10px}
+.script .meta{margin-top:auto;padding-top:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--mute);border-top:1px solid var(--line)}
+
+.accident{margin-top:clamp(30px,3.6vw,44px);background:var(--bg2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line);padding:clamp(22px,3vw,38px) clamp(18px,2.4vw,36px)}
+.accident .lab{font-size:11px;letter-spacing:.24em;color:var(--gold);margin:0 0 18px}
+.accident .lines{font-family:var(--serif);font-size:clamp(19px,2.1vw,27px);line-height:1.85;color:var(--cream);margin:0}
+.accident .lines span{color:var(--dim);margin-right:10px;font-family:var(--mono);font-size:.55em;letter-spacing:.1em}
+.accident .note{margin:16px 0 0;font-size:12.5px;color:var(--mute);line-height:1.8}
+
+.rev{margin-top:clamp(34px,4vw,52px)}
+.rev h3{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2vw,26px);color:var(--cream);margin:0 0 18px}
+.rev table{font-size:13px;table-layout:fixed}
+.rev td{padding:14px 14px 14px 0}
+.rev th:nth-child(1),.rev td.v{width:9%}
+.rev td.v{color:var(--cream);white-space:nowrap}
+.rev th:nth-child(2),.rev td.w{width:36%}
+.rev td.w{color:var(--body)}
+.rev th:nth-child(3),.rev td.y{width:55%}
+.rev td.y{color:var(--mute)}
+
+/* ---------- 03 接线 ---------- */
+.graph{background:#0d0e0c;border:1px solid rgba(232,220,200,.12);padding:clamp(10px,1.4vw,22px)}
+.graph img{border:none;background:transparent;cursor:zoom-in}
+.graph figcaption{margin-top:14px}
+.notes3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px);margin-top:clamp(30px,4vw,48px)}
+.notes3 .n{display:flex;gap:14px}
+.notes3 .no{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em;padding-top:4px}
+.notes3 h4{margin:0 0 6px;font-size:15px;font-weight:500;color:var(--cream);letter-spacing:.06em}
+.notes3 p{margin:0;font-size:13.5px;line-height:1.8;color:var(--body)}
+
+.site{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px);margin-top:clamp(40px,5vw,64px);align-items:start}
+.site-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px);margin-top:clamp(26px,3vw,38px)}
+.site figure img{aspect-ratio:16/9;object-fit:cover;object-position:top left}
+.stats3{display:grid;gap:18px}
+.site-stats>div{display:flex;align-items:baseline;gap:14px;border-top:1px solid var(--line);padding-top:12px}
+.site-stats b{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.8vw,40px);color:var(--gold);line-height:1.15}
+.site-stats span{font-size:11.5px;letter-spacing:.2em;color:var(--mute)}
+
+/* ---------- 03 工作流 ---------- */
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(10px,1.4vw,22px);margin:0 0 clamp(44px,5vw,64px)}
+.step{border-top:1px solid rgba(232,220,200,.16);padding-top:14px}
+.step b{display:block;font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em;margin-bottom:8px;font-weight:400}
+.step h4{margin:0 0 8px;font-size:14.5px;font-weight:500;color:var(--cream);letter-spacing:.04em}
+.step p{margin:0;font-size:12.5px;line-height:1.7;color:var(--mute)}
+
+.prompt{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:clamp(24px,3.4vw,52px);align-items:start}
+.code{background:#0d0e0c;border:1px solid rgba(232,220,200,.12);padding:clamp(14px,1.8vw,24px);overflow:auto}
+.code pre{margin:0;font-family:var(--mono);font-size:12.5px;line-height:1.75;color:#BFC6B4;white-space:pre;tab-size:2}
+.code .cap{font-size:11px;letter-spacing:.2em;color:var(--gold);margin-bottom:10px}
+.code+.code{margin-top:14px}
+.plist .item{padding:0 0 18px}
+.plist h4{margin:0 0 4px;font-size:14.5px;color:var(--gold);letter-spacing:.06em;font-weight:500}
+.plist p{margin:0;font-size:13.5px;line-height:1.8;color:var(--body)}
+.strip4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1vw,14px);margin-top:clamp(34px,4vw,52px)}
+.strip4 figure img{aspect-ratio:16/9;object-fit:cover}
+
+/* ---------- 04 参考图 ---------- */
+.refs{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,20px)}
+.refs figure img{aspect-ratio:16/9;object-fit:cover}
+.refs figcaption{font-size:11.5px;letter-spacing:.06em;margin-top:8px;color:var(--dim)}
+.refgrid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(30px,4vw,60px);margin-top:clamp(40px,5vw,60px);align-items:start}
+.lesson{margin:0;padding-left:18px;border-left:2px solid var(--gold);color:var(--absinthe);font-size:clamp(15px,1.4vw,19px);line-height:1.85}
+.cast2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,20px)}
+.cast2 img{aspect-ratio:1/1;object-fit:cover}
+.years{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,26px)}
+.year{border-top:1px solid rgba(232,220,200,.18);padding-top:14px}
+.year b{font-family:var(--serif);font-weight:400;font-size:clamp(18px,1.8vw,24px);color:var(--cream);display:block;line-height:1.3}
+.year i{font-style:normal;font-size:12px;color:var(--dim);display:block;margin:4px 0 8px}
+.year p{margin:0;font-size:13.5px;line-height:1.65;color:var(--body)}
+.year span{display:block;margin-top:6px;font-family:var(--mono);font-size:11px;color:var(--mute)}
+
+/* ---------- 05 质检 ---------- */
+.qc-bottom{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(28px,4vw,58px);margin-top:clamp(36px,4.4vw,58px);align-items:start}
+.qc-strip{margin-top:clamp(30px,3.6vw,46px)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th:nth-child(2){width:29%}
+thead th:nth-child(3){width:31%}
+thead th{
+  text-align:left;font-weight:500;color:var(--mute);font-size:11px;letter-spacing:.2em;
+  padding:0 10px 12px 0;border-bottom:1px solid var(--line2);
+}
+tbody td{padding:14px 10px 14px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.65}
+tbody tr:hover td{background:rgba(232,220,200,.02)}
+td.q{color:var(--cream);font-size:13.5px;width:23%}
+.qc table{font-size:13.5px}
+td.r{color:var(--absinthe);font-size:12.5px;text-align:right;white-space:nowrap;width:16%}
+.qc .after{margin-top:26px}
+.qc .after p{font-size:13.5px;line-height:1.8;margin:0 0 10px}
+.qc .after p b{color:var(--gold);font-weight:500;margin-right:8px;letter-spacing:.08em}
+.qc .verdict{margin-top:22px;font-size:13.5px;color:var(--absinthe);letter-spacing:.02em}
+
+/* ---------- 06 案例 ---------- */
+.case{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(26px,3.6vw,54px);padding:clamp(34px,4.4vw,56px) 0;border-top:1px solid var(--line)}
+.case:first-of-type{border-top:none;padding-top:0}
+.case .idx{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.16em;margin-bottom:10px}
+.case h3{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.1vw,29px);color:var(--cream);margin:0 0 14px;line-height:1.35}
+.case .lead{font-size:14px;line-height:1.85;color:var(--body);margin:0 0 14px}
+.case .fix{font-size:13.5px;line-height:1.85;color:var(--text);margin:0 0 16px;padding-left:14px;border-left:1px solid rgba(201,162,39,.45)}
+.case .rerun{font-size:12px;color:var(--mute);line-height:1.8;margin:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.2vw,14px)}
+.pair figure img{aspect-ratio:16/9;object-fit:cover}
+.tag{display:inline-block;font-size:10.5px;letter-spacing:.16em;padding:3px 8px;margin-bottom:8px;border:1px solid currentColor}
+.tag.bad{color:#D98A7A}
+.tag.good{color:var(--absinthe)}
+
+/* ---------- 07 原片 + 剧照 ---------- */
+.clips{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.9vw,28px);margin-top:18px}
+.clip{position:relative}
+.clip video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000;cursor:pointer;border:1px solid rgba(232,220,200,.12);transition:border-color .4s}
+.clip:hover video{border-color:rgba(201,162,39,.4)}
+.clip figcaption{display:flex;align-items:baseline;gap:12px;margin-top:11px;font-size:12px;color:var(--dim);letter-spacing:.04em;line-height:1.5}
+.clip b{font-family:var(--mono);font-weight:400;color:var(--gold);font-size:11px;letter-spacing:.1em}
+.clip i{font-style:normal;margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--mute)}
+.clip-label{display:flex;align-items:center;gap:14px;margin:44px 0 0;font-size:11.5px;letter-spacing:.24em;color:var(--gold)}
+.clip-label::after{content:"";flex:1;height:1px;background:var(--line)}
+.stills{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,22px)}
+.stills figure img{aspect-ratio:16/9;object-fit:cover}
+.stills figcaption{font-size:11.5px;margin-top:8px;letter-spacing:.06em;color:var(--dim)}
+.review{display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:clamp(26px,4vw,58px);margin-top:clamp(46px,6vw,76px);align-items:start}
+.closing{font-family:var(--serif);font-size:clamp(24px,2.6vw,34px);color:var(--cream);line-height:1.45;margin:0 0 18px}
+.review h4{font-size:12px;letter-spacing:.24em;margin:0 0 14px;font-weight:500}
+.review h4.good{color:var(--absinthe)}
+.review h4.again{color:var(--gold)}
+.review ul{list-style:none;margin:0;padding:0}
+.review li{font-size:13.5px;line-height:2.1;color:var(--body);padding-left:14px;position:relative}
+.review li::before{content:"";position:absolute;left:0;top:.95em;width:5px;height:1px;background:var(--mute)}
+footer{border-top:1px solid var(--line);padding:38px 0 56px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer p{margin:0;font-size:12px;color:var(--mute);letter-spacing:.08em}
+.totop{font-size:12px;letter-spacing:.16em;color:var(--dim);border-bottom:1px solid var(--line2);padding-bottom:2px}
+.totop:hover{color:var(--gold);border-color:var(--gold)}
+
+/* ---------- 灯箱 / 视频 ---------- */
+.lb{position:fixed;inset:0;z-index:90;background:rgba(6,6,7,.94);display:none;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:92vh;border:1px solid rgba(232,220,200,.2)}
+/* ---------- 响应式 ---------- */
+@media (max-width:1080px){
+  .problem{grid-template-columns:1fr}
+  .write{grid-template-columns:1fr}
+  .script-grid{grid-template-columns:1fr}
+  .tools{grid-template-columns:repeat(3,1fr)}
+  .cases-grid,.qc-bottom,.prompt,.refgrid,.case{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(4,1fr)}
+  .refs{grid-template-columns:repeat(2,1fr)}
+  .site{grid-template-columns:1fr 1fr}
+  .stats3{grid-template-columns:repeat(3,1fr);grid-column:1/-1}
+  .stats3 div{border-left:none;border-top:1px solid var(--line);padding:12px 0 0}
+  .clips{grid-template-columns:repeat(2,1fr)}
+  .stills{grid-template-columns:repeat(3,1fr)}
+  .review{grid-template-columns:1fr 1fr}
+  .review .closing-wrap{grid-column:1/-1}
+  .dots{display:none}
+}
+@media (max-width:760px){
+  body{font-size:15px}
+  .hero-bg{inset:0}
+  .hero-bg img,.hero-bg video{object-position:44% 52%}
+  .hero-bg::after{background:linear-gradient(0deg,#0A0A0B 8%,rgba(10,10,11,.72) 45%,rgba(10,10,11,.45) 100%)}
+  .hero{min-height:92svh}
+  .hero-stats{gap:26px}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:38px}
+  .hero-stats b{font-size:26px}
+  .hero-stats span{font-size:10.5px;letter-spacing:.12em}
+  .scroll-cue{display:none}
+  .hero-foot{gap:14px;flex-direction:column;align-items:stretch}
+  .hero-foot .btn{width:100%;justify-content:center}
+  .hero-by{text-align:center}
+  h2{overflow-wrap:anywhere}
+  .tools{grid-template-columns:1fr;gap:26px}
+  .specs{grid-template-columns:1fr}
+  .spec{border-left:none;border-top:1px solid var(--line)}
+  .spec:first-child{border-top:none}
+  .notes3{grid-template-columns:1fr;gap:22px}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .strip4{grid-template-columns:1fr 1fr}
+  .refs{grid-template-columns:repeat(2,1fr)}
+  .refs figcaption{white-space:normal}
+  .site{grid-template-columns:1fr}
+  .site-stats{grid-template-columns:1fr}
+  .case{grid-template-columns:1fr}
+  .rev td.v{white-space:normal}
+  .clips{grid-template-columns:1fr}
+  .stills{grid-template-columns:repeat(2,1fr)}
+  .review{grid-template-columns:1fr}
+  .years{grid-template-columns:1fr}
+  table{font-size:12.5px}
+  thead{display:none}
+  tbody td{display:block;border:none;padding:0 0 6px}
+  tbody tr{display:block;border-bottom:1px solid var(--line);padding:16px 0}
+  td.q{width:auto;font-size:14px}
+  td.r{text-align:left;width:auto}
+  td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;letter-spacing:.18em;color:var(--mute);margin-bottom:3px}
+  .topbar{height:48px}
+  .brand span{display:none}
+}
+@media (max-width:420px){
+  .steps{grid-template-columns:1fr}
+  .cast2{grid-template-columns:1fr}
+}
+</style>
+<noscript><style>[data-r]{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<div id="bar"></div>
+
+<header class="topbar">
+  <div class="brand">苦艾酒的保质期<span>AI SHORT FILM · 2026</span></div>
+  <div class="top-index"><b id="cur">01</b> / 09</div>
+</header>
+
+<nav class="dots" aria-label="章节导航">
+  <a href="#stills"  data-t="剧照" data-i="1"></a>
+  <a href="#problem" data-t="题目" data-i="2"></a>
+  <a href="#wiring"  data-t="接线" data-i="3"></a>
+  <a href="#method"  data-t="方法" data-i="4"></a>
+  <a href="#refs"    data-t="参考" data-i="5"></a>
+  <a href="#qc"      data-t="质检" data-i="6"></a>
+  <a href="#cases"   data-t="返工" data-i="7"></a>
+  <a href="#script"  data-t="剧本" data-i="8"></a>
+  <a href="#film"    data-t="原片" data-i="9"></a>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-bg">
+    <video class="hero-video" src="../assets/cases/04-absinthe-95e3d6a498194906.mp4" poster="../assets/cases/04-absinthe-69b70ad128695991.jpg"
+           muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+  </div>
+  <div class="hero-inner">
+    <p class="eyebrow">AI SHORT FILM · 2026</p>
+    <h1>苦艾酒的<br>保质期</h1>
+    <p class="hero-sub">从一段真实经历，到 120 个镜头的成片</p>
+    <div class="hero-stats">
+      <div><b>17</b><span>场</span></div>
+      <div><b>120</b><span>镜</span></div>
+      <div><b>16.4</b><span>小时 GPU</span></div>
+      <div><b>55</b><span>次返工</span></div>
+    </div>
+    <div class="hero-foot">
+      <p class="hero-by">王嘉睿　·　编剧 / 分镜 / 提示词 / 质检 / 剪辑</p>
+      <a class="btn gold" href="#stills">开始阅读</a>
+      <a class="btn" href="#film">▶　看四段原片</a>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#problem">SCROLL<i></i></a>
+</section>
+
+<!-- ============ 01 剧照 ============ -->
+<section id="stills">
+  <div class="wrap">
+    <div data-r>
+      <p class="kicker">01 / 剧照</p>
+      <h2>十二个画面</h2>
+      <p class="small" style="letter-spacing:.14em">从 120 个镜头里挑出的 12 张 · 点开可放大</p>
+    </div>
+
+    <div class="stills" data-r style="margin-top:clamp(30px,3.6vw,44px)">
+      <figure><img src="../assets/cases/04-absinthe-87895b430f7b5462.jpg" alt="场 0 倒酒"><figcaption>场 0 倒酒</figcaption></figure>
+      <figure><img src="../assets/cases/04-absinthe-2f516ade194b3dbc.jpg" alt="场 1 雪天画室"><figcaption>场 1 雪天画室</figcaption></figure>
+      <figure><img src="../assets/cases/04-absinthe-37fe18392e275174.jpg" alt="场 1 两人并排"><figcaption>场 1 两人并排</figcaption></figure>
+      <figure><img src="../assets/cases/04-absinthe-c75cea875d83af4e.jpg" alt="场 3 电梯"><figcaption>场 3 电梯</figcaption></figure>
+      <figure><img src="../assets/cases/04-absinthe-53b2c3713543b2c0.jpg" alt="场 5 考场重逢"><figcaption>场 5 考场重逢</figcaption></figure>
+      <figure><img src="../assets/cases/04-absinthe-ef7154c8b1c4bf85.jpg" alt="场 6 深夜面馆"><figcaption>场 6 深夜面馆</figcaption></figure>
+      <figure><img src="../assets/cases/04-absinthe-a375ee5f4ff8ca15.jpg" alt="场 7 卡丁车"><figcaption>场 7 卡丁车</figcaption></figure>
+      <figure><img src="../assets/cases/04-absinthe-75b0bdaa81d35cc3.jpg" alt="场 9 KTV"><figcaption>场 9 KTV</figcaption></figure>
+      <figure><img src="../assets/cases/04-absinthe-372ae43afc12c400.jpg" alt="场 10 苦艾"><figcaption>场 10 苦艾</figcaption></figure>
+      <figure><img src="../assets/cases/04-absinthe-69b509eeeaca2746.jpg" alt="场 11 隔离"><figcaption>场 11 隔离</figcaption></figure>
+      <figure><img src="../assets/cases/04-absinthe-4b3f83f468580306.jpg" alt="场 13 电话"><figcaption>场 13 电话</figcaption></figure>
+      <figure><img src="../assets/cases/04-absinthe-21da1813b84d226f.jpg" alt="场 17 同一张桌子"><figcaption>场 17 同一张桌子</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 题目 ============ -->
+<section id="problem">
+  <div class="wrap">
+    <div class="problem">
+      <div data-r>
+        <p class="kicker">02 / 题目与工具</p>
+        <h2>没有素材，<br>没有预算，<br>没有演员</h2>
+        <p class="lede">
+          2026 年，我把自己的经历写成剧本：2019 年冬天在中考画室认识一个女孩，2022 年重逢，
+          她欠我一杯酒，然后在开学前一晚出了车祸。全片 120 个镜头，全部由提示词生成，没有一帧实拍。
+        </p>
+        <p class="pull">
+          真正的问题不是「生成好看的画面」，而是——<br>
+          <em>怎样让 120 个彼此独立的片段，看起来像同一个人、同一间屋子、同一部电影。</em>
+        </p>
+        <p class="lede" style="margin-top:32px">一个人，一台 16 GB 的机器，七个自己写的脚本。</p>
+        <p class="small" style="margin-top:6px">片子 7′21″，素材 12′32″，17 场 120 镜，没有一帧实拍。</p>
+        <p class="footnote">除模型与 ComfyUI 之外，其余全部是自己写的——因为没有现成工具会替我判断「这一镜对不对」。</p>
+      </div>
+
+      <div class="tools" data-r>
+        <div class="tool">
+          <h3>生成模型</h3>
+          <dl>
+            <dt>MiniMax H3 · ref2va</dt>
+            <dd>参考图生视频。单镜 5–10 秒，10 步采样，最多 9 张参考图。</dd>
+            <dt>FLUX.1-dev fp8</dt>
+            <dd>定场图与定妆图。26 步，1024 见方。</dd>
+            <dt>整合权重 17.2 GB</dt>
+            <dd>T5 + CLIP-L + VAE 已在同一份 checkpoint 里。</dd>
+          </dl>
+        </div>
+        <div class="tool">
+          <h3>推理环境</h3>
+          <dl>
+            <dt>ComfyUI 0.41.0 · Windows</dt>
+            <dd>单卡 16 GB 显存，必须 <code>--lowvram</code> 才能起。</dd>
+            <dt>中位 5′32″ 一镜</dt>
+            <dd>峰值显存 15.2 GB，模型分片常驻。</dd>
+            <dt>单进程串行</dt>
+            <dd>并行会把单镜从 6 分钟拖到 20 分钟，只跑一条队列。</dd>
+          </dl>
+        </div>
+        <div class="tool">
+          <h3>自建脚本 · Python</h3>
+          <dl>
+            <dt>run_v4 / rerun_v41</dt>
+            <dd>六段式拼装、批量提交、失败重跑。</dd>
+            <dt>qc_v41 / qc_switch</dt>
+            <dd>机检六项，定位镜内换景发生在哪一帧。</dd>
+            <dt>verify_cast / montage</dt>
+            <dd>年份与参考图校验；抽帧检查条。</dd>
+            <dt>progress_server / cut</dt>
+            <dd>实时进度面板；按场序粗剪。</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="specs" data-r>
+      <div class="spec">
+        <div class="lab"><span>定场图 · 定妆图</span><b>10 张</b></div>
+        <code class="model">FLUX.1-dev fp8</code>
+        <p class="par">1024×1024 · 26 步 · euler / simple</p>
+      </div>
+      <div class="spec">
+        <div class="lab"><span>镜头视频</span><b>120 条</b></div>
+        <code class="model">MiniMax H3 ref2va · fl2va_pruned_w6a8</code>
+        <p class="par">1024×576 · 10 步 · 5–10 s · 参考图 ≤ 9</p>
+      </div>
+      <div class="spec">
+        <div class="lab"><span>解码 · 封装</span><b>—</b></div>
+        <code class="model">H3VideoVAE</code>
+        <p class="par">sRGB · 24 fps · H.264</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ============ 03 接线 ============ -->
+<section id="wiring">
+  <div class="wrap">
+    <div data-r>
+      <p class="kicker">03 / 模型与接线</p>
+      <h2>一条镜头，要在这张图上走完</h2>
+      <p class="lede">
+        MiniMax H3 不是「文生视频」模型：它吃四类输入——文本编码、视频 VAE、音频 VAE、最多 9 张参考图。
+        参考图决定「谁」和「在哪」，提示词决定「做什么」。
+      </p>
+    </div>
+
+    <figure class="graph" data-r style="margin-top:40px">
+      <img src="../assets/cases/04-absinthe-1f6dbfc9a5279001.jpg" alt="MiniMax H3 工作流节点连接图：权重、参考图、核心节点、采样、解码、封装">
+      <figcaption>按实际提交给 ComfyUI 的工作流绘制：节点名、权重名、采样参数照抄，没有做美化。</figcaption>
+    </figure>
+
+    <div class="notes3" data-r>
+      <div class="n"><span class="no">01</span><div><h4>权重</h4><p>UNET 是 15.2 GB 的 fl2va 量化权重；LoRA 把采样压到 8–10 步；CLIP 是 Qwen3-VL 32B；视频与音频各一套 VAE。</p></div></div>
+      <div class="n"><span class="no">02</span><div><h4>核心</h4><p>ReferenceToVideo 把 9 张参考图编成条件，同时吐出 conditioning 与 latent 两路，交给采样器。</p></div></div>
+      <div class="n"><span class="no">03</span><div><h4>出片</h4><p>10 步 · res_multistep · fixed seed；解码出画面与声音，24 fps 合成 mp4，单条约 5 分 32 秒。</p></div></div>
+    </div>
+
+    <div class="site" data-r>
+      <figure><img src="../assets/cases/04-absinthe-bc07129c1129875c.jpg" alt="ComfyUI 控制台日志"><figcaption>ComfyUI 控制台 · 15.2 GB 常驻 · 10 步采样</figcaption></figure>
+      <figure><img src="../assets/cases/04-absinthe-7810b29e34c76ac3.jpg" alt="ComfyUI 里 UNET 加载器挂着 flux1-dev-fp8"><figcaption>UNET 加载器 · 确实挂着 flux1-dev-fp8</figcaption></figure>
+      <figure><img src="../assets/cases/04-absinthe-02dbd5d2673792df.jpg" alt="自建进度面板"><figcaption>自建进度面板 · 120 格</figcaption></figure>
+    </div>
+
+    <div class="site-stats" data-r>
+      <div><b>16.4 h</b><span>总 GPU 时间</span></div>
+      <div><b>175</b><span>次渲染</span></div>
+      <div><b>5′32″</b><span>单镜中位</span></div>
+    </div>
+    <p class="note" style="margin-top:18px">一条 6 秒镜头走完这张图：约 5 分 32 秒。</p>
+  </div>
+</section>
+
+<!-- ============ 04 方法 ============ -->
+<section id="method">
+  <div class="wrap">
+    <div data-r>
+      <p class="kicker">04 / 方法与提示词</p>
+      <h2>七步，然后每一镜都写六个段落</h2>
+    </div>
+
+    <div class="steps" data-r>
+      <div class="step"><b>01</b><h4>先写剧本</h4><p>写可以拍的动作，不写可以形容的情绪</p></div>
+      <div class="step"><b>02</b><h4>定场图</h4><p>每个地点一张空景，挂到该场每一镜</p></div>
+      <div class="step"><b>03</b><h4>角色分年份</h4><p>2019 / 2022 / 2022 夏 / 现在</p></div>
+      <div class="step"><b>04</b><h4>六段式提示词</h4><p>风格段复用，只重写动作段</p></div>
+      <div class="step"><b>05</b><h4>单进程出片</h4><p>1024×576，10 步，中位 5′32″ 每镜</p></div>
+      <div class="step"><b>06</b><h4>双轨质检</h4><p>机检查数，人眼看叙事</p></div>
+      <div class="step"><b>07</b><h4>返工与重剪</h4><p>按影响排序重渲，跑完自动重剪</p></div>
+    </div>
+
+    <div class="prompt">
+      <div data-r>
+        <div class="code">
+          <div class="cap">① 主体与保留</div>
+<pre>subject_definitions:
+  &lt;Subject 1&gt; (江染) is the young man in &lt;Picture 1&gt;,
+      eighteen, summer 2022, rose-copper shaggy hair…
+  &lt;Subject 2&gt; is the street outside the studio in &lt;Picture 2&gt;…
+summary:
+  [reference generation] a single static medium two-shot of…
+retention_analysis:
+  &lt;Subject 1&gt;: fully_preserved — face shape, hair cut, the glasses.
+  &lt;Subject 2&gt;: fully_preserved — the street's fixed layout.</pre>
+        </div>
+        <div class="code">
+          <div class="cap">② 六段描述与声音</div>
+<pre>detailed_description:
+  [STYLE]  35mm anamorphic, flat desaturated, practical light only…
+  [RELIT]  the white studio backdrop is documentation only…
+  [SKIN]   matte and dry, never oily, never plastic…
+  [SPACE]  the room is &lt;Subject 3&gt; — geography never changes…
+  [CAM]    the camera holds still at chest height…
+  [ACTION] [Shot 1] he lifts the glass and drinks…
+overall_soundscape: one pencil on paper, a fan turning…
+non_diegetic_music: N/A</pre>
+        </div>
+      </div>
+
+      <div class="plist" data-r>
+        <div class="item"><h4>01　主体定义</h4><p>谁、哪一年、长什么样、穿什么——先把人钉死。</p></div>
+        <div class="item"><h4>02　保留分析</h4><p>告诉模型哪些特征必须留着，等于给它一张核对清单。</p></div>
+        <div class="item"><h4>03　描述分六段</h4><p>风格 / 重打光 / 皮肤 / 空间 / 机位 / 动作，各管一件事，互不污染。</p></div>
+        <div class="item"><h4>04　声音也写</h4><p>环境声与配乐单独成段，成片直接用，不用再铺音效。</p></div>
+        <p class="note">串行是刻意的：并行会让单镜从 6 分钟涨到 20 分钟，所以只跑一条队列，配一块实时进度面板盯着。</p>
+      </div>
+    </div>
+
+    <div class="strip4" data-r>
+      <figure><img src="../assets/cases/04-absinthe-4b3f83f468580306.jpg" alt="电话戏"></figure>
+      <figure><img src="../assets/cases/04-absinthe-21da1813b84d226f.jpg" alt="结尾同一张桌子"></figure>
+      <figure><img src="../assets/cases/04-absinthe-b2c112b7309d9deb.jpg" alt="等待"></figure>
+      <figure><img src="../assets/cases/04-absinthe-372ae43afc12c400.jpg" alt="苦艾"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 参考图 ============ -->
+<section id="refs">
+  <div class="wrap">
+    <div data-r>
+      <p class="kicker">05 / 参考图</p>
+      <h2>八张定场图，四版定妆照</h2>
+    </div>
+
+    <div class="refs" data-r>
+      <figure><img src="../assets/cases/04-absinthe-0dc6e323e7f735a7.jpg" alt="定场图 e01 冬・画室"><figcaption>e01 冬・画室</figcaption></figure>
+      <figure><img src="../assets/cases/04-absinthe-f3060a5193e46a58.jpg" alt="定场图 e02 夏・画室"><figcaption>e02 夏・画室</figcaption></figure>
+      <figure><img src="../assets/cases/04-absinthe-811f3e441b748e53.jpg" alt="定场图 e03 考场"><figcaption>e03 考场</figcaption></figure>
+      <figure><img src="../assets/cases/04-absinthe-90543da67db9f467.jpg" alt="定场图 e04 院外"><figcaption>e04 院外</figcaption></figure>
+      <figure><img src="../assets/cases/04-absinthe-1b3c99679eab0b3b.jpg" alt="定场图 e05 赛道"><figcaption>e05 赛道</figcaption></figure>
+      <figure><img src="../assets/cases/04-absinthe-1c27a816d5061ddd.jpg" alt="定场图 e06 夜街"><figcaption>e06 夜街</figcaption></figure>
+      <figure><img src="../assets/cases/04-absinthe-eb3eaef50886b029.jpg" alt="定场图 e07 KTV"><figcaption>e07 KTV</figcaption></figure>
+      <figure><img src="../assets/cases/04-absinthe-9c8e00cd4eeb6631.jpg" alt="定场图 e08 出租屋"><figcaption>e08 出租屋</figcaption></figure>
+    </div>
+
+    <div class="refgrid">
+      <div data-r>
+        <p class="lede">
+          定场图只负责「这间屋子长什么样、东西在哪」，绝不负责光线氛围。光线和皮肤质感全部交给文字重打一遍——
+          不写这一句，影棚平光会整块搬进夜景。它挂在每个镜头参考图的最后一位，Subject 编号因此不变，
+          空间描述段里的 {N} 就是它的编号。
+        </p>
+        <p class="lesson">教训：定场图 = 场次的唯一真相。<br>一处映射错位，连累 16 个镜头跑错房间。</p>
+
+        <div class="cast2" style="margin-top:34px">
+          <figure><img src="../assets/cases/04-absinthe-9499c2d4eff3a25d.jpg" alt="定妆图 江染"><figcaption>定妆图 · 江染</figcaption></figure>
+          <figure><img src="../assets/cases/04-absinthe-8e2cc6411f21b793.jpg" alt="定妆图 桉旎"><figcaption>定妆图 · 桉旎</figcaption></figure>
+        </div>
+        <p class="note" style="margin-top:12px">白背景平光是参考图的原貌，不进成片。</p>
+      </div>
+
+      <div data-r>
+        <div class="years">
+          <div class="year"><b>2019 冬</b><i>15 岁</i><p>灰卫衣 / 白 T，不戴眼镜</p><span>场 1–6</span></div>
+          <div class="year"><b>2022.3</b><i>18 岁</i><p>黑牛仔外套 + 金丝眼镜</p><span>场 7–9</span></div>
+          <div class="year"><b>2022 夏</b><i>18 岁</i><p>黑 T，瘦，短发</p><span>场 10–11</span></div>
+          <div class="year"><b>现在</b><i>同一人，几年后</i><p>同一间出租屋，一盏台灯</p><span>场 0 / 12–17</span></div>
+        </div>
+        <p class="note" style="margin-top:28px">
+          每镜只挂对应年份那一版；脚本在渲染前自动校验——年份错、参考图超过 9 张、时长越界，直接拦下不跑。
+        </p>
+        <figure style="margin-top:28px">
+          <img src="../assets/cases/04-absinthe-37fe18392e275174.jpg" alt="成片里同一间画室">
+          <figcaption>成片 · 同一间屋子（场 1 两人并排）</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 质检 ============ -->
+<section id="qc">
+  <div class="wrap">
+    <div data-r>
+      <p class="kicker">06 / 质检</p>
+      <h2>把「不好看」翻译成可测量的数</h2>
+    </div>
+
+    <div data-r>
+      <table>
+        <thead>
+          <tr><th>要解决的问题</th><th>怎么判定（可测量的数）</th><th>用了什么手段</th><th style="text-align:right">结果</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="q" data-l="问题">空间前后不一致</td><td data-l="判定">人眼比对：同场的房间对不上</td><td data-l="手段">8 张定场图 + 空间锚 + 映射校验</td><td class="r" data-l="结果">16 镜归位重跑</td></tr>
+          <tr><td class="q" data-l="问题">每镜的脸都不一样</td><td data-l="判定">身份漂移：与定妆图相似度 &lt; 0.33（19）</td><td data-l="手段">四版定妆图 + 112 维身份比对</td><td class="r" data-l="结果">19 镜重渲</td></tr>
+          <tr><td class="q" data-l="问题">台词被烧成字幕</td><td data-l="判定">画面底部出现文字块（3）</td><td data-l="手段">去掉 &lt;d&gt; 标记，台词改写动作</td><td class="r" data-l="结果">3 镜重渲</td></tr>
+          <tr><td class="q" data-l="问题">整镜冻结，像一张照片</td><td data-l="判定">冻结：相邻帧差中位数 &lt; 0.3（2）</td><td data-l="手段">重写动作段，删掉静止类描述</td><td class="r" data-l="结果">2 镜重渲</td></tr>
+          <tr><td class="q" data-l="问题">镜内换景 / 双层曝光</td><td data-l="判定">换景：帧差突变落在 15%–85%（12）</td><td data-l="手段">裁掉换景段，或整镜重跑</td><td class="r" data-l="结果">12 镜重渲 · 2 镜改剪</td></tr>
+          <tr><td class="q" data-l="问题">手部畸变 · 多头 · 渗人</td><td data-l="判定">多头：人脸数 &gt; 角色数（16）· 无脸（5）</td><td data-l="手段">手部比例约束 + 插入镜摘定妆图</td><td class="r" data-l="结果">6 镜重渲</td></tr>
+          <tr><td class="q" data-l="问题">时长不足</td><td data-l="判定">实际 &lt; 设定 × 0.82（4）</td><td data-l="手段">加长 length，或改剪</td><td class="r" data-l="结果">4 条</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="qc-bottom">
+      <div class="after" data-r>
+        <p><b>为什么会写这个</b>120 条镜头人眼看不过来，看到第 60 条时眼睛已经废了。先让机器把明显坏掉的筛出来。</p>
+        <p><b>它抓不住什么</b>叙事逻辑、空间前后关系、表演好不好——这些只能人看。</p>
+        <p><b>所以是双轨</b>机检 120 条只要 95 秒，报警 41 条；人工判死 46 条，多出来的 9 条全是机检漏的。</p>
+        <p class="verdict">七类问题，一共判死 46 条、重渲 55 次——没有一条是靠「再抽一次卡」碰运气解决的。</p>
+      </div>
+      <div data-r>
+        <div class="code">
+          <div class="cap">qc_v41.py · 判定函数</div>
+<pre>def judge(n, shot, m, f):
+    flags = []
+    chars = [c for c in shot["refs"] if c[0] == "a"]
+    expect = sum(c.startswith("am") for c in chars) + \
+             sum(c.startswith("af") for c in chars)
+
+    if m["black_ratio"] &gt; 0.25:   flags.append("BLACK")
+    if m["head_black"] &gt;= 4:      flags.append("DEADHEAD")
+    if m["dup_ratio"] &gt; 0.35 or (m["static_ratio"] &gt; 0.55 and
+                                 m["motion"] &lt; 0.3):
+        flags.append("FREEZE")    # 头发纹丝不动
+    if expect and f["faces_max"] &gt; expect:
+        flags.append("MULTIFACE")  # 多出来的人头
+    if expect and f["faces_n"] == 0:
+        flags.append("NOFACE")
+    if expect and max(f["sim_m"], f["sim_f"]) &lt; 0.33:
+        flags.append("IDENT")     # 脸不是这两个人
+    if shot["sec"] and m["dur"] &lt; shot["sec"] * 0.82:
+        flags.append("SHORT")
+    return flags</pre>
+        </div>
+      </div>
+    </div>
+
+    <figure class="qc-strip" data-r>
+      <img src="../assets/cases/04-absinthe-3f5bb31d460a0b74.jpg" alt="质检抽帧检查条">
+      <figcaption>每条镜头抽 5 帧拼一张检查条，6 条一屏；人工再过一遍叙事、空间与表演。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 07 返工 ============ -->
+<section id="cases">
+  <div class="wrap">
+    <div data-r>
+      <p class="kicker">07 / 返工</p>
+      <h2>三条片子，三次判死</h2>
+    </div>
+
+    <article class="case" data-r style="margin-top:44px">
+      <div>
+        <div class="idx">案例 01</div>
+        <h3>电梯外的走廊，长成了地铁站</h3>
+        <p class="lead">定场图映射表里，场 3 那一段挂错了场景图。模型照着错的房间建，越跑越歪——电梯门外长出站台、玻璃隔断和等车的人。</p>
+        <p class="fix">改法不是重跑，是先改映射表，再重跑。同一次错位连累了 16 个镜头：KTV 场挂的是街道，苦艾场挂的是 KTV。</p>
+        <p class="rerun">返工 · 重跑 2 次：第一次只换种子，仍然跑成地铁站；第二次先修映射表，才一次过。</p>
+      </div>
+      <div class="pair">
+        <figure><span class="tag bad">修前</span><img src="../assets/cases/04-absinthe-ab2fc88009db4163.jpg" alt="修前：电梯门外是地铁站"><figcaption>门外是地铁站，还有等车的人</figcaption></figure>
+        <figure><span class="tag good">修后</span><img src="../assets/cases/04-absinthe-7e567845e892f176.jpg" alt="修后：画室楼的老走廊"><figcaption>画室楼的老走廊</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="case" data-r>
+      <div>
+        <div class="idx">案例 02</div>
+        <h3>台词被烧进了画面</h3>
+        <p class="lead">给模型写台词用的是 <code>&lt;d&gt;[Chinese]…&lt;/d&gt;</code> 标记，它会把台词当字幕轨，直接渲染成画面底部的白字。三处夜景对白全中。</p>
+        <p class="fix">改法不是跟它讲道理，是把标记拿掉。台词改写成动作描述，再加一句「听到的声音从不出现在画面上」。</p>
+        <p class="rerun">返工 · 重跑 2 次：第一次保留台词标记，字幕照样烧进去；第二次去掉标记才干净。</p>
+      </div>
+      <div class="pair">
+        <figure><span class="tag bad">修前</span><img src="../assets/cases/04-absinthe-2eb072b3cab471d9.jpg" alt="修前：画面底部烧着「你输不起」"><figcaption>底部烧着「你输不起」</figcaption></figure>
+        <figure><span class="tag good">修后</span><img src="../assets/cases/04-absinthe-1fa4f8c692f8e4b5.jpg" alt="修后：同一镜，无字幕"><figcaption>同一镜，无字幕</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="case" data-r>
+      <div>
+        <div class="idx">案例 03</div>
+        <h3>她把他的头按下去，然后两个人一起融化了</h3>
+        <p class="lead">要求很具体：抓一把头发，把头按下去，他笑着倒下。前两版都做成了摔跤——第四帧开始人体结构塌陷、空间翻转。</p>
+        <p class="fix">改法是删掉做不到的动作，而不是加强描述。两人始终直立、始终在同一台小电梯里，摄影机不动只抖。</p>
+        <p class="rerun">返工 · 重跑 3 次：前两版都在第 4 帧开始塌陷，第三版把「倒地」彻底写掉才成立。</p>
+      </div>
+      <div class="pair">
+        <figure><span class="tag bad">修前</span><img src="../assets/cases/04-absinthe-2206074b165c74a5.jpg" alt="修前：停在准备动手"><figcaption>停在「准备动手」</figcaption></figure>
+        <figure><span class="tag good">修后</span><img src="../assets/cases/04-absinthe-05add14402400c7b.jpg" alt="修后：抓住头发，两人都直立"><figcaption>抓住头发，两人都直立</figcaption></figure>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 08 剧本 ============ -->
+<section id="script">
+  <div class="wrap">
+    <div data-r>
+      <p class="kicker">08 / 剧本</p>
+      <h2>先写能拍的动作，<br>再谈情绪</h2>
+      <p class="lede">
+        这不是先有剧本再配画面，而是先把一件真事写成能拍的东西，再决定用多少台机器去实现它。
+        剧本改了四版，前三版都错在同一个地方：想解释。
+      </p>
+    </div>
+
+    <div class="write">
+      <div class="rules" data-r>
+        <div class="rule-item"><span class="rn">01</span><div><h4>只写能拍的东西</h4><p>「他很难过」拍不出来；「炭条走到一半停住」能拍。全片台词 20 句，其余交给动作。</p></div></div>
+        <div class="rule-item"><span class="rn">02</span><div><h4>不拍车祸</h4><p>全片始终在他身边，观众和他同时、同样地不知情。她妈妈的三句话，就是全部的「事故」。</p></div></div>
+        <div class="rule-item"><span class="rn">03</span><div><h4>减法</h4><p>无旁白、无配乐、只有一次运镜（最后一个镜头）、只有一处字幕（2019）。</p></div></div>
+        <div class="rule-item"><span class="rn">04</span><div><h4>重场戏一镜不砍</h4><p>115 镜那一版只砍过场戏；后来加到 120 镜，是拆开电梯、补了一场「等待」。</p></div></div>
+      </div>
+
+      <aside class="quotecard" data-r>
+        <p>「这个故事真正的形状不是失去，是差一步。」</p>
+        <p class="dim">三年，两个城市，都考上了。差的只是她从家到学校的那一段路。所以全片不是悲伤，是不公平——悲伤让人哭，不公平让人愣住。</p>
+        <cite>故事大纲 v4</cite>
+      </aside>
+    </div>
+
+    <div class="script-grid">
+      <article class="script" data-r>
+        <p class="sh">剧本节选 · 第 5 场</p>
+        <p class="sn">2019 冬 · 电梯（日 · 内）</p>
+        <p>桉旎走进来，站到中间，转身，抬手按按钮——眼睛都不看面板。江染早就靠着侧壁。她背对着他。</p>
+        <p>两只钢门开始合。走廊的灰光被一点点切窄，最后只剩轿厢的白光。</p>
+        <div class="d"><b>江染</b><span>你今天那张画，跟屎一样。</span></div>
+        <p>她没有回头。她的头微微偏了一点。</p>
+        <p>然后她转过身，两步跨过来——<em>抓住他的头发</em>。</p>
+        <p>他的手都没抬，腰弯下去，肩膀已经在笑。</p>
+        <p class="cue">叮。</p>
+        <p>门开了。外面站着一群人。两个人瞬间弹开，一个贴左墙，一个贴右墙。</p>
+        <p class="meta">第 5 场 · 7 个镜头 · 44 秒</p>
+      </article>
+
+      <article class="script" data-r>
+        <p class="sh">剧本节选 · 第 12 场</p>
+        <p class="sn">2022 年 4 月末 · 封闭的画室（夜 · 内）</p>
+        <p>空掉的画室。画架都在，人没了。她拧开一瓶酒，不倒量，两杯一样高。</p>
+        <p>绿色的酒液落进杯子。全片唯一的高饱和色。</p>
+        <div class="d"><b>江染</b><span>这什么玩意儿。</span></div>
+        <div class="d"><b>桉旎</b><span>苦艾。</span></div>
+        <p>他喝了一口，整张脸拧起来。</p>
+        <div class="d"><b>桉旎</b><span><em>（笑）</em>难喝吧。</span></div>
+        <div class="d"><b>桉旎</b><span><em>（把杯子推过去）</em>你喝。</span></div>
+        <div class="d"><b>江染</b><span>你先。</span></div>
+        <div class="d"><b>桉旎</b><span>你先。</span></div>
+        <p>两只杯子在画板上推来推去。</p>
+        <div class="d"><b>桉旎</b><span>这杯我欠你的。</span></div>
+        <div class="d"><b>江染</b><span>什么？</span></div>
+        <div class="d"><b>桉旎</b><span><em>（很随便地）</em>欠你一杯。下次补。</span></div>
+        <p>两杯酒在板子中间，都还剩大半。</p>
+        <p class="meta">第 12 场 · 11 个镜头 · 70 秒</p>
+      </article>
+    </div>
+
+    <div class="accident" data-r>
+      <p class="lab">全片的「事故」，只有三句话</p>
+      <p class="lines"><span>K107</span>「你好。」<br><span>K107</span>「你是她同学吧。」<br><span>K108</span>「她出车祸了。」</p>
+      <p class="note">三句都来自听筒。她母亲始终没有出场、没有露脸。片子里没有车祸现场、没有医院、没有葬礼——第 16 场结束在他握着手机、嘴刚张开的那一帧。</p>
+    </div>
+
+    <div class="rev" data-r>
+      <h3>四版剧本，改的是同一个毛病</h3>
+      <table>
+        <thead><tr><th>版本</th><th>改了什么</th><th>为什么</th></tr></thead>
+        <tbody>
+          <tr><td class="v">初稿</td><td class="w">旁白 + 闪回 + 慢镜，按「AI 短片」的套路写</td><td class="y">被自己推翻：AI 感重，没有叙事逻辑</td></tr>
+          <tr><td class="v">v2</td><td class="w">换成真实经历，仍靠旁白交代「她走了」</td><td class="y">观众被提前告知，等于把戏剧性拿走</td></tr>
+          <tr><td class="v">v3</td><td class="w">删旁白、删闪回，全部改成「他在场」</td><td class="y">观众只能和他一起看见、一起不知道</td></tr>
+          <tr><td class="v">v4</td><td class="w">17 场 115 镜，按真实细节重写</td><td class="y">雪天、抓头发、那把椅子、苦艾，都是真的</td></tr>
+          <tr><td class="v">v4.1</td><td class="w">120 镜：拆电梯戏、补一场「等待」、砍 3 个过场镜</td><td class="y">重场戏一镜不砍，只砍过场戏（K016 / K017 / K046）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 原片 ============ -->
+<section id="film">
+  <div class="wrap">
+    <div data-r>
+      <p class="kicker">09 / 原片与复盘</p>
+      <h2>四段原片</h2>
+      <p class="small" style="letter-spacing:.14em">17 场 · 120 镜 · 12′32″ 素材 · 7′21″ 成片</p>
+    </div>
+
+    <p class="clip-label" data-r>原片 · 未经剪辑的四段</p>
+    <div class="clips" data-r>
+      <figure class="clip">
+        <video src="../assets/cases/04-absinthe-a058a1892d9c9d48.mp4" poster="../assets/cases/04-absinthe-6a61193e3f770ec0.jpg" muted loop playsinline preload="metadata" aria-label="K01 开场倒酒"></video>
+        <figcaption><b>K01</b> 场 0 · 倒酒<i>6″</i></figcaption>
+      </figure>
+      <figure class="clip">
+        <video src="../assets/cases/04-absinthe-8abe7fb36bf08433.mp4" poster="../assets/cases/04-absinthe-f65b43b39f737969.jpg" muted loop playsinline preload="metadata" aria-label="K70 KTV 里她拿着麦克风唱歌"></video>
+        <figcaption><b>K70</b> 场 9 · KTV 唱歌<i>7″</i></figcaption>
+      </figure>
+      <figure class="clip">
+        <video src="../assets/cases/04-absinthe-d7316e6961f5aa5d.mp4" poster="../assets/cases/04-absinthe-5675eb3dd2a658e7.jpg" muted loop playsinline preload="metadata" aria-label="K59 夜景对话"></video>
+        <figcaption><b>K59</b> 场 13 · 夜里说话<i>6″</i></figcaption>
+      </figure>
+      <figure class="clip">
+        <video src="../assets/cases/04-absinthe-81bbd3648e12c4e2.mp4" poster="../assets/cases/04-absinthe-43e7f168645253bc.jpg" muted loop playsinline preload="metadata" aria-label="K115 结尾空椅子"></video>
+        <figcaption><b>K115</b> 场 17 · 空椅子<i>6″</i></figcaption>
+      </figure>
+    </div>
+
+    
+
+    <div class="review">
+      <div class="closing-wrap" data-r>
+        <p class="closing">120 个镜头，<br>一个人，一台机器。</p>
+        <p class="small">王嘉睿　·　2026　·　全片由 AI 生成，无实拍素材</p>
+        <p class="small" style="margin-top:10px">全片 7′21″，此处只放四段原片；十二张剧照在开头。</p>
+      </div>
+      <div data-r>
+        <h4 class="good">有效的事</h4>
+        <ul>
+          <li>先定空间，再写动作</li>
+          <li>把好看拆成可测量的数</li>
+          <li>做不到的用剪辑解决</li>
+          <li>日志比记忆可靠</li>
+        </ul>
+      </div>
+      <div data-r>
+        <h4 class="again">如果重来</h4>
+        <ul>
+          <li>前景遮挡做成镜头级开关</li>
+          <li>定场图映射自动校验</li>
+          <li>插入镜一律不给定妆图</li>
+          <li>判死标准第一镜就定好</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>苦艾酒的保质期 · 7′21″ · 17 场 120 镜 · 全部由提示词生成</p>
+    <a class="totop" href="#top">回到开头 ↑</a>
+  </div>
+</footer>
+
+<!-- 灯箱 -->
+<div class="lb" id="lb" aria-hidden="true"><img alt=""></div>
+
+<script>
+(function(){
+  // 首屏视频：静音自动播；系统开了「减少动态效果」则只留封面
+  var heroVid = document.querySelector('.hero-video');
+  if (heroVid){
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce){
+      var kick = function(){
+        var r = heroVid.play();
+        if (r && r.catch) r.catch(function(){
+          // 低电量模式/自动播放被拒：首次触摸或点击时再试一次
+          var once = function(){ heroVid.play().catch(function(){}); window.removeEventListener('pointerdown', once); };
+          window.addEventListener('pointerdown', once, { passive: true });
+        });
+      };
+      kick();
+      // 划出首屏就暂停，不占解码
+      if ('IntersectionObserver' in window){
+        new IntersectionObserver(function(es){
+          es.forEach(function(e){ e.isIntersecting ? heroVid.play().catch(function(){}) : heroVid.pause(); });
+        }, { threshold: 0.05 }).observe(heroVid);
+      }
+    } else {
+      heroVid.pause();
+    }
+  }
+
+  // 顶部进度
+  var bar = document.getElementById('bar');
+  var cur = document.getElementById('cur');
+  var secs = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.dots a'));
+  var order = ['stills','problem','wiring','method','refs','qc','cases','script','film'];
+
+  function onScroll(){
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+    bar.style.width = (p * 100).toFixed(2) + '%';
+
+    var mid = h.scrollTop + window.innerHeight * 0.4;
+    var idx = 0;
+    secs.forEach(function(s, i){ if (s.offsetTop <= mid) idx = i; });
+    var id = secs[idx] ? secs[idx].id : 'top';
+    var n = order.indexOf(id);
+    cur.textContent = n >= 0 ? ('0' + (n + 1)) : '00';
+    dots.forEach(function(d){ d.classList.toggle('on', d.getAttribute('href') === '#' + id); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  // 入场
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('[data-r]').forEach(function(el){ io.observe(el); });
+
+  // 灯箱
+  var lb = document.getElementById('lb');
+  var lbImg = lb.querySelector('img');
+  document.querySelectorAll('figure img').forEach(function(img){
+    img.addEventListener('click', function(){
+      lbImg.src = img.src; lb.classList.add('on'); document.body.style.overflow = 'hidden';
+    });
+  });
+  function closeLb(){ lb.classList.remove('on'); document.body.style.overflow = ''; }
+  lb.addEventListener('click', closeLb);
+
+  // 原片：进视口才播，离开暂停
+  var clips = Array.prototype.slice.call(document.querySelectorAll('.clip video'));
+  var vio = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      var v = e.target;
+      if (e.isIntersecting){ var r = v.play(); if (r && r.catch) r.catch(function(){}); }
+      else { v.pause(); }
+    });
+  }, { threshold: 0.25 });
+  clips.forEach(function(v){
+    vio.observe(v);
+    v.addEventListener('click', function(){ v.paused ? v.play() : v.pause(); });
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){ closeLb(); }
+  });
+})();
+</script>
+
+<style id="__bk_style">
+#__bk{position:fixed;left:18px;bottom:18px;z-index:2147483646;
+display:inline-flex;align-items:center;gap:7px;padding:9px 15px 9px 13px;
+border-radius:999px;background:rgba(8,7,10,.84);border:1px solid rgba(201,162,39,.36);
+color:#E4BE5E;font:500 11px/1 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+letter-spacing:.12em;text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+opacity:.62;transition:opacity .3s ease,transform .3s ease,box-shadow .3s ease;
+box-shadow:0 6px 22px rgba(0,0,0,.5);cursor:pointer}
+#__bk:hover{opacity:1;transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.6);border-color:rgba(201,162,39,.7)}
+#__bk b{font-weight:400;font-size:13px;line-height:1;transform:translateY(-.5px)}
+@media print{#__bk{display:none!important}}
+</style>
+<a id="__bk" href="../projects/04-absinthe.html">← 返回项目详情</a>
+</body>
+</html>

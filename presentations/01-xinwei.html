@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>破界 · 启航 — 芯位人工智能学院品牌宣传片 / 王嘉睿</title>
+<style>
+:root{
+  --bg:#07080A;
+  --bg2:#0B0D11;
+  --panel:#0E1117;
+  --line:rgba(255,255,255,.085);
+  --line2:rgba(255,255,255,.16);
+  --ink:#F3F5F9;
+  --body:#B4BCCA;
+  --dim:#7B8494;
+  --blue:#5B9BFF;
+  --blue-dim:#2A4E8F;
+  --gold:#D3A96B;
+  --cap:#929CAB;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"JetBrains Mono","Cascadia Mono",Consolas,"Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--body);
+  font-family:var(--sans);font-size:16.5px;line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+::selection{background:var(--blue);color:#06070A}
+
+/* ---------- grain ---------- */
+.grain{
+  position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 44px}
+section{position:relative}
+.rule{height:1px;background:var(--line);max-width:1180px;margin:0 auto}
+@media(max-width:760px){.wrap{padding:0 22px}}
+
+/* ---------- labels ---------- */
+.eyebrow{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--blue);font-weight:500;
+}
+.num{
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--dim);
+}
+.sect-head{display:flex;align-items:baseline;gap:18px;margin-bottom:44px}
+.sect-head .bar{flex:0 0 46px;height:1px;background:var(--line2);transform:translateY(-6px)}
+.sect-head .zh{font-size:13px;letter-spacing:.3em;color:var(--dim)}
+
+h2{
+  font-family:var(--serif);font-weight:600;color:var(--ink);
+  font-size:clamp(27px,3.1vw,42px);line-height:1.45;letter-spacing:.01em;
+}
+h3{font-family:var(--serif);font-weight:600;color:var(--ink);font-size:20px;line-height:1.6}
+p{margin-bottom:1.1em}
+p:last-child{margin-bottom:0}
+.lead{font-size:20px;line-height:1.95;color:#D6DBE4}
+.hl{color:var(--ink)}
+.gold{color:var(--gold)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--dim)}
+
+/* ================= HERO ================= */
+.hero{position:relative;height:100svh;min-height:660px;overflow:hidden;background:#040507}
+.hero::before{
+  content:"";position:absolute;left:0;right:0;bottom:0;z-index:0;
+  width:100%;height:max(40.82vw,54%);
+  background:url("../assets/cases/01-xinwei-d86cb63aeae47cbc.jpg") center bottom/cover no-repeat;
+  opacity:.95;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.55) 12%,#000 34%);
+  mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.55) 12%,#000 34%);
+}
+.hero-media{
+  position:absolute;left:0;right:0;bottom:0;z-index:1;
+  width:100%;height:max(40.82vw,54%);object-fit:cover;object-position:center bottom;
+  display:block;filter:brightness(1.16) saturate(1.08) contrast(1.02);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.55) 12%,#000 34%);
+  mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.55) 12%,#000 34%);
+}
+.hero-scrim{
+  position:absolute;inset:0;z-index:2;
+  background:
+    linear-gradient(to bottom,#040507 0%,#040507 28%,rgba(4,5,7,.42) 42%,rgba(4,5,7,.06) 56%,rgba(4,5,7,.30) 74%,rgba(4,5,7,.90) 92%,var(--bg) 100%),
+    linear-gradient(to right,rgba(4,5,7,.52) 0%,rgba(4,5,7,.08) 45%,transparent 68%),
+    radial-gradient(120% 70% at 78% 20%,rgba(20,50,110,.24),transparent 62%);
+}
+.hero-top{
+  position:absolute;top:0;left:0;right:0;z-index:3;
+  display:flex;justify-content:space-between;
+  padding:30px 44px;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.5);
+}
+.hero-inner{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 44px 92px;max-width:1180px;margin:0 auto}
+.hero h1{
+  font-family:var(--serif);font-weight:700;color:#fff;
+  font-size:clamp(52px,8.4vw,124px);line-height:1.02;letter-spacing:.02em;
+  margin:20px 0 0;text-shadow:0 4px 60px rgba(0,0,0,.6);
+}
+.hero h1 .dot{color:var(--gold);font-weight:400;margin:0 .04em}
+.hero-sub{
+  margin-top:22px;max-width:640px;font-size:17px;line-height:1.9;color:rgba(233,238,246,.78);
+}
+.hero-meta{
+  display:flex;flex-wrap:wrap;gap:0;margin-top:44px;
+  border-top:1px solid rgba(255,255,255,.14);padding-top:0;
+}
+.hero-meta div{
+  padding:18px 34px 0 0;margin-right:34px;border-right:1px solid rgba(255,255,255,.10);
+}
+.hero-meta div:last-child{border-right:0;margin-right:0;padding-right:0}
+.hero-meta .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.42);display:block;margin-bottom:5px}
+.hero-meta .v{font-size:14px;color:#EDF1F7;letter-spacing:.02em}
+.scroll-hint{
+  position:absolute;right:44px;bottom:44px;z-index:3;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.3em;color:rgba(255,255,255,.4);
+  writing-mode:vertical-rl;
+}
+
+/* ================= OVERVIEW ================= */
+.overview{padding:110px 0 96px}
+.ov-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:78px;align-items:start}
+@media(max-width:900px){.ov-grid{grid-template-columns:1fr;gap:48px}}
+.logline{
+  font-family:var(--serif);font-size:clamp(22px,2.5vw,31px);line-height:1.72;color:var(--ink);font-weight:500;
+  padding-left:26px;border-left:2px solid var(--gold);
+}
+.logline em{font-style:normal;color:var(--gold)}
+.spec{border-top:1px solid var(--line)}
+.spec-row{display:grid;grid-template-columns:104px 1fr;gap:20px;padding:15px 0;border-bottom:1px solid var(--line)}
+.spec-row dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);padding-top:4px}
+.spec-row dd{font-size:15px;color:#DCE1EA;line-height:1.75}
+.spec-row dd small{display:block;color:var(--dim);font-size:12.5px;letter-spacing:.02em;margin-top:3px}
+.role-tags{display:flex;flex-wrap:wrap;gap:8px}
+.role-tags span{
+  font-size:12.5px;letter-spacing:.1em;color:#C9D6EE;
+  border:1px solid rgba(91,155,255,.34);background:rgba(30,70,150,.16);
+  padding:3px 11px;border-radius:2px;
+}
+
+/* ================= BRIEF ================= */
+.brief{padding:96px 0 20px}
+.brief-body{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+@media(max-width:900px){.brief-body{grid-template-columns:1fr;gap:40px}}
+.brief-figure{position:relative;margin-top:8px}
+.brief-figure img{width:100%;border:1px solid var(--line)}
+.brief-figure figcaption{
+  margin-top:14px;font-size:12.5px;line-height:1.85;color:var(--cap);letter-spacing:.02em;
+}
+.brief-figure figcaption b{color:#C6CDD9;font-weight:500}
+.constraints{margin-top:38px;border-top:1px solid var(--line)}
+.constraint{display:grid;grid-template-columns:30px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.constraint .cn{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em;padding-top:5px}
+.constraint strong{display:block;color:var(--ink);font-size:15.5px;font-weight:600;margin-bottom:3px;letter-spacing:.01em}
+.constraint p{font-size:14px;line-height:1.85;color:var(--cap);margin:0}
+.ov-note{
+  margin-top:30px;padding-top:16px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--dim);line-height:2.1;
+}
+
+/* ================= STRATEGY ================= */
+.strategy{padding:110px 0}
+.turn{
+  display:grid;grid-template-columns:66px 268px 1fr;gap:0 44px;
+  padding:52px 0;border-top:1px solid var(--line);align-items:start;
+}
+.turn:last-of-type{border-bottom:1px solid var(--line)}
+.turn .tn{font-family:var(--serif);font-size:40px;line-height:1.05;color:var(--blue-dim);font-weight:500}
+.turn h3{font-size:21px;line-height:1.6;padding-top:2px}
+.turn .tb p{font-size:15px;color:#AEB7C6;max-width:660px;line-height:1.95}
+.turn .tagline{
+  display:block;margin-top:20px;font-family:var(--serif);font-size:17.5px;color:var(--gold);
+  letter-spacing:.05em;
+}
+@media(max-width:980px){
+  .turn{grid-template-columns:52px 1fr;gap:0 26px}
+  .turn .tb{grid-column:2}
+  .turn h3{margin-bottom:14px}
+}
+
+/* ================= STRUCTURE ================= */
+.structure{padding:110px 0 60px}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch;border-top:1px solid var(--line)}
+.act:last-of-type{border-bottom:1px solid var(--line)}
+.act .pic{position:relative;overflow:hidden;background:#05070A}
+.act .pic img{width:100%;height:100%;object-fit:cover;filter:saturate(1.03);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.act:hover .pic img{transform:scale(1.025)}
+.act .txt{padding:52px 0 52px 56px;display:flex;flex-direction:column;justify-content:center}
+.act.rev .txt{order:-1;padding:52px 56px 52px 0}
+.act .actno{font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;color:var(--gold);margin-bottom:12px}
+.act h3{font-size:clamp(22px,2.1vw,28px);margin-bottom:6px}
+.act .tc{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--dim);margin-bottom:24px}
+.act blockquote{
+  font-family:var(--serif);font-size:16.5px;line-height:1.95;color:#E4E8EF;
+  border-left:1px solid var(--line2);padding-left:20px;margin-bottom:22px;
+}
+.act blockquote span{display:block;color:#7E8898;font-size:12.5px;letter-spacing:.02em;margin-top:6px;font-family:var(--sans)}
+.act .why{font-size:14px;line-height:1.85;color:var(--cap)}
+.act .why b{color:#C6CEDA;font-weight:600}
+@media(max-width:860px){
+  .act,.act.rev{grid-template-columns:1fr}
+  .act .txt,.act.rev .txt{padding:32px 0 36px;order:0}
+  .act .pic{height:230px}
+}
+
+/* ================= CRAFT ================= */
+.craft{padding:110px 0}
+.craft-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0 40px;border-top:1px solid var(--line)}
+.craft-item{padding:34px 0;border-bottom:1px solid var(--line)}
+.craft-item h3{font-size:17px;margin-bottom:10px}
+.craft-item h3 i{font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--blue);margin-right:10px;vertical-align:2px}
+.craft-item p{font-size:14px;line-height:1.9;color:#A9B2C1;margin:0}
+@media(max-width:980px){.craft-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.craft-grid{grid-template-columns:1fr}}
+
+/* ================= STILLS ================= */
+.stills{padding:100px 0 40px}
+.stills-full{padding:0;margin:0}
+.stillfigure{position:relative;overflow:hidden;background:#05070A}
+.stillfigure img{display:block;width:100%}
+.stills-full .stillfigure img{height:clamp(320px,42vw,560px);object-fit:cover}
+.stillfigure figcaption{
+  position:absolute;left:22px;bottom:16px;z-index:2;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;color:rgba(255,255,255,.9);
+  background:rgba(4,6,10,.42);padding:4px 9px;border-radius:2px;
+  text-shadow:0 1px 8px rgba(0,0,0,.7);
+}
+.stillfigure::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,rgba(4,6,10,.66) 0%,rgba(4,6,10,.12) 22%,transparent 42%);
+}
+.stillgrid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  max-width:1180px;margin:12px auto;padding:0 44px;
+}
+.stillgrid .stillfigure img{aspect-ratio:2.45/1;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.stillgrid .stillfigure:hover img{transform:scale(1.03)}
+@media(max-width:820px){
+  .stillgrid{grid-template-columns:1fr 1fr;padding:0 18px}
+  .stillgrid .stillfigure img{aspect-ratio:16/9}
+}
+
+/* ================= ROLE ================= */
+.role{padding:110px 0;background:linear-gradient(to bottom,var(--bg),#080A0E 40%,var(--bg))}
+.role-list{border-top:1px solid var(--line);margin-top:14px}
+.role-row{display:grid;grid-template-columns:150px 1fr;gap:44px;padding:28px 0;border-bottom:1px solid var(--line);transition:background .4s}
+.role-row:hover{background:rgba(91,155,255,.035)}
+.role-row dt{font-family:var(--serif);font-size:19px;color:var(--ink);font-weight:600;letter-spacing:.06em}
+.role-row dt small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;color:var(--dim);font-weight:400;margin-top:8px}
+.role-row dd{font-size:14.5px;line-height:1.9;color:#A9B2C1}
+@media(max-width:760px){.role-row{grid-template-columns:1fr;gap:10px}}
+
+.shotstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:52px}
+.shotstrip img{width:100%;aspect-ratio:16/11;object-fit:cover;opacity:.82;border:1px solid var(--line)}
+@media(max-width:760px){.shotstrip{grid-template-columns:repeat(2,1fr)}}
+
+/* ================= ROLLOUT ================= */
+.rollout{padding:110px 0}
+.ro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+@media(max-width:900px){.ro-grid{grid-template-columns:1fr;gap:36px}}
+.ro-card{border:1px solid var(--line);background:rgba(255,255,255,.018);padding:30px 30px 26px}
+.ro-card .k{font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--gold);display:block;margin-bottom:14px}
+.ro-card p{font-size:14px;line-height:1.9;color:#A9B2C1}
+.ro-card p+p{margin-top:12px}
+.note{
+  margin-top:22px;font-size:12.5px;line-height:1.8;color:var(--dim);
+  border-left:1px solid var(--gold);padding-left:14px;
+}
+
+/* ================= VIDEO ================= */
+.watch{padding:40px 0 110px}
+.video-shell{
+  position:relative;border:1px solid var(--line2);background:#000;
+  box-shadow:0 40px 120px -40px rgba(40,90,190,.35);
+}
+.video-shell video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:cover}
+.video-cap{
+  display:flex;justify-content:space-between;gap:20px;padding:16px 20px;
+  border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--dim);
+}
+
+/* ================= END ================= */
+.endcard{padding:96px 0 40px;border-top:1px solid var(--line)}
+.end-grid{display:grid;grid-template-columns:1fr 460px;gap:76px;align-items:center}
+@media(max-width:900px){.end-grid{grid-template-columns:1fr;gap:40px}}
+.endcard .frame{position:relative;border:1px solid var(--line2);background:#000}
+.endcard .frame img{width:100%;display:block}
+.endcard .frame .cap{
+  position:absolute;left:0;right:0;bottom:0;padding:9px 12px;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:rgba(255,255,255,.86);
+  background:linear-gradient(to top,rgba(4,6,10,.86),transparent);
+}
+.quote{padding:0}
+.quote .q{
+  font-family:var(--serif);font-size:clamp(25px,3.2vw,42px);line-height:1.72;color:var(--ink);font-weight:500;
+  letter-spacing:.03em;
+}
+.quote .q em{font-style:normal;color:var(--gold)}
+.quote .src{margin-top:30px;font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:var(--dim)}
+.quote .attr{
+  margin-top:34px;padding-top:20px;border-top:1px solid var(--line);
+  font-size:13px;line-height:1.9;color:var(--cap);max-width:420px;
+}
+
+footer{border-top:1px solid var(--line);padding:52px 0 66px}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.foot .who{font-family:var(--serif);font-size:22px;color:var(--ink);letter-spacing:.06em;font-weight:600}
+.foot .what{margin-top:10px;font-size:13px;letter-spacing:.14em;color:var(--dim)}
+.foot .stamp{font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--dim);text-align:right;line-height:2.1}
+
+/* ================= print ================= */
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#07080A !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:10.5pt}
+  .grain,.scroll-hint{display:none}
+  .hero{height:250mm}
+  section,.act,.craft,.role,.rollout,.watch{break-inside:avoid}
+  .act{break-inside:avoid;page-break-inside:avoid}
+  .wrap{padding:0 24mm}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <video class="hero-media" autoplay muted loop playsinline preload="auto" disablepictureinpicture poster="../assets/cases/01-xinwei-d86cb63aeae47cbc.jpg">
+    <source src="../assets/cases/01-xinwei-e48ce171e4825a83.mp4" type="video/mp4">
+  </video>
+  <div class="hero-scrim"></div>
+  <div class="hero-top">
+    <span>Case 01 — Brand Film</span>
+    <span>Xinwei Institute of Artificial Intelligence</span>
+  </div>
+  <div class="hero-inner">
+    <div class="eyebrow">品牌宣传片 / Brand Film · 2026</div>
+    <h1>破界<span class="dot">·</span>启航</h1>
+    <p class="hero-sub">一所还没有毕业生的大学，要在三分钟里让人相信它值得被报考。</p>
+    <div class="hero-meta">
+      <div><span class="k">Client</span><span class="v">芯位人工智能学院</span></div>
+      <div><span class="k">Duration</span><span class="v">3′23″</span></div>
+      <div><span class="k">Format</span><span class="v">26 fps · 双语字幕</span></div>
+      <div><span class="k">Role</span><span class="v">构思 / 编剧 / 导演 / 摄影 / 剪辑 / 生成</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</header>
+
+<!-- ============ OVERVIEW ============ -->
+<section class="overview">
+  <div class="wrap">
+    <div class="ov-grid">
+      <div>
+        <div class="sect-head"><span class="num">00</span><span class="bar"></span><span class="zh">概览</span></div>
+        <p class="logline">不讲学校。<br>讲一个人<em>怎么长出来</em>。</p>
+        <p style="margin-top:34px;font-size:15px;line-height:1.95;color:#9AA4B4">
+          芯位人工智能学院由吉利控股集团联合芯位科技创建，是「大学坐在 AI 上」这一判断的第一次实体化尝试——
+          首批只招 50 人，2026 年 9 月才正式启航。本片是这个节点上的品牌影像：
+          它要在还没有校史、没有毕业生、没有可炫耀成果的时刻，把一套教育主张说成一件可以相信的事。
+        </p>
+        <p class="ov-note">
+          本页所有画面均取自成片原帧 ／ ALL STILLS FROM THE FILM<br>
+          阅读顺序：命题 → 策略 → 结构 → 视听语言 → 画面 → 我的工作 → 落地
+        </p>
+      </div>
+      <div>
+        <dl class="spec">
+          <div class="spec-row"><dt>Client</dt><dd>芯位科技 · 芯位人工智能学院<small>吉利控股集团联合芯位科技创建</small></dd></div>
+          <div class="spec-row"><dt>Project</dt><dd>学院品牌宣传片<small>2026 年 9 月启航节点</small></dd></div>
+          <div class="spec-row"><dt>My Role</dt><dd>
+            <div class="role-tags">
+              <span>构思</span><span>编剧</span><span>导演</span><span>摄影</span><span>剪辑</span><span>AI 影像生成</span>
+            </div>
+            <small style="display:block;color:#7B8494;font-size:12px;margin-top:10px;line-height:1.7">全片环境与概念镜头（神殿、水珠地球、星云、帆船、能力方块等）由生成式影像完成，与实拍交叉剪辑。</small>
+          </dd></div>
+          <div class="spec-row"><dt>Runtime</dt><dd>3 分 23 秒 / 26 fps<small>中文旁白 · 中英双语字幕</small></dd></div>
+          <div class="spec-row"><dt>Deliverable</dt><dd>横版成片 · 字幕版 · 落版定帧</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ============ BRIEF ============ -->
+<section class="brief">
+  <div class="wrap">
+    <div class="sect-head"><span class="num">01</span><span class="bar"></span><span class="zh">命题</span></div>
+    <div class="brief-body">
+      <div>
+        <h2>一支片子要对付的<br>不是「介绍」，是「怀疑」。</h2>
+        <p style="margin-top:26px">
+          宣传片最容易犯的错，是把镜头对准自己有什么。但在这里，「有什么」几乎是个负数：
+          开学前，校舍刚交付、学生还没报到、第一批项目刚刚发布。
+          <span class="hl">任何一句「我们拥有」，都经不起追问。</span>
+        </p>
+        <p>
+          所以这个片子的真正任务不是罗列，而是转化——
+          把一句写在 PPT 上的教育主张（<span class="gold">「能力形成的过程，就是学历取得的过程」</span>），
+          转化成观众心里一种可以预支的信任。
+        </p>
+
+        <div class="constraints">
+          <div class="constraint">
+            <span class="cn">A</span>
+            <div>
+              <strong>素材是空的</strong>
+              <p>没有校园生活、没有四季、没有毕业照。一切「好看的空镜」都得自己造。</p>
+            </div>
+          </div>
+          <div class="constraint">
+            <span class="cn">B</span>
+            <div>
+              <strong>概念是抽象的</strong>
+              <p>「三个校园组合」「学术训练智能体」——说出口就是术语，写进字幕就是睡眠药。</p>
+            </div>
+          </div>
+          <div class="constraint">
+            <span class="cn">C</span>
+            <div>
+              <strong>观众是分裂的</strong>
+              <p>新生想知道「我能不能变强」，家长想知道「这学历靠不靠得住」，产业伙伴想知道「这批人能不能用」。三种疑问，一支配音要同时回答。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <figure class="brief-figure">
+        <img src="../assets/cases/01-xinwei-bb15be3e5ac5f4d3.jpg" alt="暖色书房与冷蓝色 AI 界面在同一画框内分裂">
+        <figcaption>
+          <b>全片的核心隐喻，一个镜头说完：</b>
+          左侧是暖光里的书桌与摊开的书，右侧是冷蓝色的智能界面。
+          同一画框，两种教育。中间没有转场——因为它们本来就并存在今天。
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STRATEGY ============ -->
+<section class="strategy">
+  <div class="wrap">
+    <div class="sect-head"><span class="num">02</span><span class="bar"></span><span class="zh">策略</span></div>
+    <h2>三个决定</h2>
+
+    <div class="turn">
+      <div class="tn">01</div>
+      <div class="tt"><h3>先破，再立</h3></div>
+      <div class="tb">
+        <p>
+          开场不夸学院。先用 40 秒承认一件事：大学存在了近一千年，而 AI 让教育失去了舒适区。
+          承认危机比自证优越更快获得信任——尤其当你要说服的是一群刚被 AI 搅乱人生规划的高三学生。
+          全片的情绪曲线因此是「低开」：先下坠，再抬升。
+        </p>
+        <span class="tagline">「曾经安放于经纬之中的教育，再无舒适区。」</span>
+      </div>
+    </div>
+
+    <div class="turn">
+      <div class="tn">02</div>
+      <div class="tt"><h3>给「AI」找一个<br>可以看得见的替身</h3></div>
+      <div class="tb">
+        <p>
+          全片没有用一次「芯片爆炸 / 0 和 1 飞过屏幕」这类视觉陈词。取而代之的是一个母题：<span class="hl">光与水</span>。
+          洞穴里的一束天光、一滴水珠里的地球、水面浮起的人、最后铺成一条通往地平线的光点大道。
+          <span class="hl">这些画面没有一处可以实拍</span>——全片的概念镜头与场景镜头由生成式影像完成，
+          再与实拍素材交叉剪辑，让抽象的「AI」变成可感的「照见」：观众不需要理解它，只需要感觉被照亮。
+        </p>
+        <span class="tagline">一缕光，一滴水，一片星海。</span>
+      </div>
+    </div>
+
+    <div class="turn">
+      <div class="tn">03</div>
+      <div class="tt"><h3>把字幕做成节拍器</h3></div>
+      <div class="tb">
+        <p>
+          旁白被切成一到两行的短句，一句一屏，中英并置。
+          观众不是在读介绍，是在听一次演讲的呼吸；而在论点最重的一段，字幕直接放大成满幅汉字砸进画面——
+          让文字本身成为剪辑点，替掉所有解释性镜头。
+        </p>
+        <span class="tagline">从课程，到专业，到学科，到产业。</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STRUCTURE ============ -->
+<section class="structure">
+  <div class="wrap">
+    <div class="sect-head"><span class="num">03</span><span class="bar"></span><span class="zh">结构</span></div>
+    <h2>六幕：从一千年前，走到 2026 年 9 月</h2>
+    <p style="max-width:660px;margin-top:18px;font-size:15px;color:#98A2B2">
+      全片没有章节标题，靠旁白的呼吸断句和画面色温的推拉分幕。下面按时间码还原每一幕的意图。
+    </p>
+  </div>
+
+  <div class="wrap" style="margin-top:56px">
+
+    <article class="act">
+      <div class="pic"><img src="../assets/cases/01-xinwei-21c2cd68ae904f23.jpg" alt="水面上的落日与一滴水"></div>
+      <div class="txt">
+        <div class="actno">Act 01 · 起源</div>
+        <h3>把大学放回一千年的尺度</h3>
+        <div class="tc">0:00 — 0:22</div>
+        <blockquote>
+          远古的人文薪火曾在这里汇集，世代心智。改变，就从一缕光、一滴水开始。
+          <span>The ancient human spark once gathered here</span>
+        </blockquote>
+        <p class="why"><b>作用：</b>先给观众一个「非常规」的入口——不是校门，是洞穴与神殿。让后面那句「教育再无舒适区」有落差可跌。</p>
+      </div>
+    </article>
+
+    <article class="act rev">
+      <div class="pic"><img src="../assets/cases/01-xinwei-98e06572df49bd99.jpg" alt="蓝色神经网络在黑暗中汇聚"></div>
+      <div class="txt">
+        <div class="actno">Act 02 · 断裂</div>
+        <h3>把「不变」讲成一种危险</h3>
+        <div class="tc">0:23 — 1:06</div>
+        <blockquote>
+          AI 时代已经到来。曾经安放于经纬之中的教育，再无舒适区。
+          <span>the AI era has arrived</span>
+        </blockquote>
+        <p class="why"><b>作用：</b>全片情绪最低点。城市光轨、产线机械臂、暗场里盯着屏幕的剪影——技术在跑，人在追。</p>
+      </div>
+    </article>
+
+    <article class="act">
+      <div class="pic"><img src="../assets/cases/01-xinwei-ff47ed0b06103422.jpg" alt="全息校园平台"></div>
+      <div class="txt">
+        <div class="actno">Act 03 · 回应</div>
+        <h3>给结构，不给口号</h3>
+        <div class="tc">1:07 — 1:46</div>
+        <blockquote>
+          三个校园相互支撑，共同构建一种无边界的学习生态。
+          <span>to jointly build a borderless learning ecosystem</span>
+        </blockquote>
+        <p class="why"><b>作用：</b>「企业跨界 / 全球跨区 / 线上线下跨线」三件事最容易讲散，这里用一个全息平台把它们压成同一张图。</p>
+      </div>
+    </article>
+
+    <article class="act rev">
+      <div class="pic"><img src="../assets/cases/01-xinwei-3cd1c8bd083b4d0f.jpg" alt="学生背影走进校门"></div>
+      <div class="txt">
+        <div class="actno">Act 04 · 共建</div>
+        <h3>唯一一次亮身份，落在真房子上</h3>
+        <div class="tc">1:47 — 2:12</div>
+        <blockquote>
+          从这里出发，我们试图共建一所面向 AI 时代的大学——芯位人工智能学院。
+          <span>we try to build a XINWEI INSTITUTE OF ARTIFICIAL INTELLIGENCE</span>
+        </blockquote>
+        <p class="why"><b>作用：</b>前 100 秒都在谈时代，到这里才报名字。而报名字的一刻，画面是真实校舍与学生背影——所有宏大叙事在此落地。</p>
+      </div>
+    </article>
+
+    <article class="act">
+      <div class="pic"><img src="../assets/cases/01-xinwei-283779a4311cd040.jpg" alt="巨字「学科」占据画面"></div>
+      <div class="txt">
+        <div class="actno">Act 05 · 成长</div>
+        <h3>用版式力量，代替解释</h3>
+        <div class="tc">2:13 — 2:54</div>
+        <blockquote>
+          从课程到专业，从专业到学科，从学科到产业……学历完成的过程，就是能力形成的过程。
+          <span>the process of completing education is the process of forming abilities</span>
+        </blockquote>
+        <p class="why"><b>作用：</b>全片论点所在。四个词依次砸下，中间穿插漂浮的能力方块层层叠加——不讲道理，让观众直接「看见」叠加。</p>
+      </div>
+    </article>
+
+    <article class="act rev">
+      <div class="pic"><img src="../assets/cases/01-xinwei-99b0cc3a6b3b3762.jpg" alt="云海中的帆船"></div>
+      <div class="txt">
+        <div class="actno">Act 06 · 邀请</div>
+        <h3>把宣传片变成一封邀请函</h3>
+        <div class="tc">2:55 — 3:23</div>
+        <blockquote>
+          每一个时代都需要一些小小的起点。你，愿意一起吗？
+          <span>Every era needs some small beginnings</span>
+        </blockquote>
+        <p class="why"><b>作用：</b>人称从「我们」切到「你」。沙滩上并肩的背影、地球、铺向地平线的光点，最后收在「2026 年 9 月 正式启航」。</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<div class="rule" style="margin-top:60px"></div>
+
+<!-- ============ CRAFT ============ -->
+<section class="craft">
+  <div class="wrap">
+    <div class="sect-head"><span class="num">04</span><span class="bar"></span><span class="zh">视听语言</span></div>
+    <h2>四件事，让三分钟不散</h2>
+    <p style="max-width:640px;margin:20px 0 56px;font-size:15px;color:#98A2B2">
+      画面负责让人留下，声音负责让人相信。下面四条是全片定下的规矩，也是后期每一次取舍的判据。
+    </p>
+
+    <div class="craft-grid">
+      <div class="craft-item">
+        <h3><i>01</i>镜头</h3>
+        <p>不用航拍大全景开场。用微距、水下、洞穴、显微这类「非校园视角」先建立陌生感，把观众带出日常认知，再在第四幕交回地面。</p>
+      </div>
+      <div class="craft-item">
+        <h3><i>02</i>影调</h3>
+        <p>冷蓝为骨，暖金为血。每当画面里出现人的脸、翻开的书、沙地上的脚印，色温就回暖一档——技术负责规模，人负责温度。</p>
+      </div>
+      <div class="craft-item">
+        <h3><i>03</i>声音</h3>
+        <p>旁白是第一人称复数，克制、不喊口号。音乐在第二幕压到最低，第五幕随巨字进入重击，第六幕收成一条持续上扬的长音，留给落版。</p>
+      </div>
+      <div class="craft-item">
+        <h3><i>04</i>字幕</h3>
+        <p>常规字幕固定居中偏下、中英双行、字号克制；论点段改用满幅汉字作画面主体。文字的尺度变化，就是全片情绪的刻度。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STILLS ============ -->
+<section class="stills">
+  <div class="wrap">
+    <div class="sect-head"><span class="num">05</span><span class="bar"></span><span class="zh">画面</span></div>
+    <h2>三分钟里，观众真正记住的是这些</h2>
+    <p style="max-width:600px;margin-top:18px;font-size:15px;color:#98A2B2">
+      以下均为成片原帧，未做调色改动。前面不写解释，只放画面。
+    </p>
+  </div>
+
+  <div class="stills-full" style="margin-top:52px">
+    <figure class="stillfigure">
+      <img src="../assets/cases/01-xinwei-4656e74696cd4adc.jpg" alt="从太空俯瞰中国海南的海岸线">
+      <figcaption>03:04 / 从太空回到地面</figcaption>
+    </figure>
+  </div>
+
+  <div class="stillgrid">
+    <figure class="stillfigure"><img src="../assets/cases/01-xinwei-fb1e89f5897667d7.jpg" alt="水滴落在水面形成的涟漪"><figcaption>00:06 / 一滴水</figcaption></figure>
+    <figure class="stillfigure"><img src="../assets/cases/01-xinwei-6d66f5e5bf4d85e5.jpg" alt="蓝色光带如神经束升起"><figcaption>00:12 / 一缕光</figcaption></figure>
+    <figure class="stillfigure"><img src="../assets/cases/01-xinwei-6c3334a825cfeff2.jpg" alt="古典图书馆长廊与地球仪"><figcaption>00:28 / 大学的千年</figcaption></figure>
+    <figure class="stillfigure"><img src="../assets/cases/01-xinwei-43981e700c4011a7.jpg" alt="手写笔记的特写"><figcaption>01:32 / 学术训练</figcaption></figure>
+    <figure class="stillfigure"><img src="../assets/cases/01-xinwei-2a7444f50ffc94b0.jpg" alt="学院白色建筑"><figcaption>01:50 / 一所真的房子</figcaption></figure>
+    <figure class="stillfigure"><img src="../assets/cases/01-xinwei-a2f9a80feab75da9.jpg" alt="紫色星云"><figcaption>02:30 / 教育的星辰大海</figcaption></figure>
+  </div>
+
+  <div class="stills-full">
+    <figure class="stillfigure">
+      <img src="../assets/cases/01-xinwei-c8e507d166e26eeb.jpg" alt="海边日出，人群的剪影与一只飞过的鸟">
+      <figcaption>02:58 / 每一个时代都需要一些小小的起点</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ ROLE ============ -->
+<section class="role">
+  <div class="wrap">
+    <div class="sect-head"><span class="num">06</span><span class="bar"></span><span class="zh">我的工作</span></div>
+    <h2>一个人，从一句判断到一条成片</h2>
+    <dl class="role-list">
+      <div class="role-row">
+        <dt>构思<small>Concept</small></dt>
+        <dd>把「学院介绍片」重新定义为「一封写给 18 岁的邀请函」，并确定先破后立的叙事顺序、光与水的情感母题、以及「不出现一句自夸」的表达纪律。</dd>
+      </div>
+      <div class="role-row">
+        <dt>编剧<small>Script</small></dt>
+        <dd>撰写全片旁白，拆成 30 余条短句，中英双语逐句对照；按朗读节奏而非阅读节奏断句，保证每一屏字幕都能一口气读完又不至于跳戏。</dd>
+      </div>
+      <div class="role-row">
+        <dt>导演<small>Direction</small></dt>
+        <dd>制定六幕情绪曲线与转场规则（色温转变而非硬切），统一冷蓝 / 暖金的色彩调度，把控巨字幕的版式与击点位置。</dd>
+      </div>
+      <div class="role-row">
+        <dt>摄影<small>Cinematography</small></dt>
+        <dd>完成实拍部分的取景与场面调度：校园建筑、学生入校、教室与实验室、开学典礼现场；同时确立全片的画幅比例、景别克制原则与暗部保留。</dd>
+      </div>
+      <div class="role-row">
+        <dt>生成<small>Generative Imagery</small></dt>
+        <dd>完成全片概念镜头与场景镜头的生成与筛选：神殿、水珠地球、神经束、星云、云海帆船、能力方块、巨字版式。定统一的光线方向、色温与颗粒，使生成画面与实拍素材在同一条调色轴上，剪在一起不露破面。</dd>
+      </div>
+      <div class="role-row">
+        <dt>剪辑<small>Editing</small></dt>
+        <dd>完成全片剪辑、字幕版式设计与对轨混音；用 26 fps 的轻微顿感保留纪实质地，落版定帧精确卡在音乐最后一拍。</dd>
+      </div>
+    </dl>
+
+    <div class="shotstrip">
+      <img src="../assets/cases/01-xinwei-0f1738a0604483a3.jpg" alt="洞穴天光">
+      <img src="../assets/cases/01-xinwei-ce1adaca76ba3a32.jpg" alt="古典图书馆走廊">
+      <img src="../assets/cases/01-xinwei-180a5b6cef44c50d.jpg" alt="数据中心长廊">
+      <img src="../assets/cases/01-xinwei-40c90b9329090587.jpg" alt="机器人产线">
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROLLOUT ============ -->
+<section class="rollout">
+  <div class="wrap">
+    <div class="sect-head"><span class="num">07</span><span class="bar"></span><span class="zh">落地</span></div>
+    <div class="ro-grid">
+      <div>
+        <h2>它赶上的那个节点</h2>
+        <p style="margin-top:24px">
+          2026 年 9 月 16 日，芯位人工智能学院在海南三亚举行「破界 · 启航——坐在 AI 上的未来大学」开学典礼，
+          2026 级 50 名首届新生正式入学，国内初代「AI 原生大学」由此启航。
+          李书福、安聪慧等出席，学院「三个校园」同日点亮。
+        </p>
+        <p>
+          本片正是为这个启航节点创作的学院品牌影像——它要回答的，是学院在成立第一天就必须回答的那个问题：
+          <span class="hl">你凭什么是一所不一样的大学。</span>
+        </p>
+      </div>
+      <div class="ro-card">
+        <span class="k">Context</span>
+        <p>客户：芯位科技 / 芯位人工智能学院</p>
+        <p>节点：2026 年 9 月 16 日 开学典礼 · 首届 50 名学生入学</p>
+        <p>场合：「破界 · 启航——坐在 AI 上的未来大学」</p>
+        <p>片长：3′23″，中英双语字幕，横版</p>
+        <p>发布：2026 年 9 月 · 学院启航节点</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WATCH ============ -->
+<section class="watch">
+  <div class="wrap">
+    <div class="sect-head"><span class="num">08</span><span class="bar"></span><span class="zh">成片</span></div>
+    <div class="video-shell">
+      <video src="../assets/cases/01-xinwei-78cfea7d002d6caa.mp4" controls playsinline poster="../assets/cases/01-xinwei-d86cb63aeae47cbc.jpg"></video>
+      <div class="video-cap">
+        <span>XINWEI INSTITUTE OF ARTIFICIAL INTELLIGENCE — BRAND FILM</span>
+        <span>3′23″ / 26FPS / ZH-EN SUBTITLES</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ END ============ -->
+<section class="endcard">
+  <div class="wrap">
+    <div class="end-grid">
+      <div class="quote">
+        <p class="q">「每一个时代<br>都需要一些<em>小小的起点</em>。」</p>
+        <p class="src">— 本片旁白 / Act 06</p>
+        <p class="attr">
+          全片的最后一个镜头留给观众，而不是留给学校。学院的名字只出现两次：
+          一次在第四幕的校舍前，一次在结尾的落版上。
+        </p>
+      </div>
+      <figure class="frame">
+        <img src="../assets/cases/01-xinwei-073eaa5d48f4ebc9.jpg" alt="成片落版帧：芯位人工智能学院 2026年9月正式启航">
+        <figcaption class="cap">FINAL CARD / 03:20 —「2026 年 9 月 正式启航」</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="who">王嘉睿</div>
+      <div class="what">构思 · 编剧 · 导演 · 摄影 · 剪辑 · 生成</div>
+    </div>
+    <div class="stamp">
+      破界 · 启航<br>
+      XINWEI INSTITUTE OF ARTIFICIAL INTELLIGENCE<br>
+      2026
+    </div>
+  </div>
+</footer>
+
+
+<style id="__bk_style">
+#__bk{position:fixed;left:18px;bottom:18px;z-index:2147483646;
+display:inline-flex;align-items:center;gap:7px;padding:9px 15px 9px 13px;
+border-radius:999px;background:rgba(8,7,10,.84);border:1px solid rgba(201,162,39,.36);
+color:#E4BE5E;font:500 11px/1 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+letter-spacing:.12em;text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+opacity:.62;transition:opacity .3s ease,transform .3s ease,box-shadow .3s ease;
+box-shadow:0 6px 22px rgba(0,0,0,.5);cursor:pointer}
+#__bk:hover{opacity:1;transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.6);border-color:rgba(201,162,39,.7)}
+#__bk b{font-weight:400;font-size:13px;line-height:1;transform:translateY(-.5px)}
+@media print{#__bk{display:none!important}}
+</style>
+<a id="__bk" href="../projects/01-xinwei.html">← 返回项目详情</a>
+</body>
+</html>

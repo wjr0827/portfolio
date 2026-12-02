@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>爱在海棠 · 作品集 · 王嘉睿</title>
+<meta name="description" content="五集 AI 短剧 + 特别篇：162 个镜头，为三亚海棠湾婚旅小镇定制。编剧、分镜、提示词、锁脸、调色、剪辑，一个人完成。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0B'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23C9A227'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0A0A0B;
+  --bg2:#0E0E0F;
+  --panel:#111112;
+  --cream:#E8DCC8;
+  --gold:#C9A227;
+  --body:#A9A294;
+  --text:#C6BDA9;
+  --dim:#8A857B;
+  --mute:#5C5851;
+  --teal:#7FB8C4;
+  --line:rgba(232,220,200,.10);
+  --line2:rgba(232,220,200,.18);
+  --serif:"Microsoft YaHei","PingFang SC","SimHei","SimSun",sans-serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono","Cascadia Mono","Consolas","SF Mono",monospace;
+  --max:1360px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--body);
+  font-family:var(--sans);font-size:16px;line-height:1.9;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+  background:
+    radial-gradient(120% 90% at 50% 0%,rgba(201,162,39,.05),transparent 60%),
+    radial-gradient(100% 80% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(201,162,39,.28);color:#fff}
+
+.topbar{
+  position:fixed;top:0;left:0;right:0;height:54px;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(16px,3.4vw,44px);
+  background:linear-gradient(180deg,rgba(10,10,11,.92),rgba(10,10,11,.55) 70%,transparent);
+  backdrop-filter:blur(8px);
+}
+.brand{font-family:var(--serif);font-size:15px;letter-spacing:.14em;color:var(--cream)}
+.brand span{color:var(--mute);margin-left:10px;font-size:12px;letter-spacing:.2em;font-family:var(--sans)}
+.top-index{font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--dim)}
+.top-index b{color:var(--gold);font-weight:400}
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,#8a6f1d,var(--gold));z-index:41;transition:width .15s linear}
+
+.dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:35;display:flex;flex-direction:column;gap:14px}
+.dots a{position:relative;width:8px;height:8px;border-radius:50%;border:1px solid var(--line2);transition:.3s;display:block}
+.dots a::after{
+  content:attr(data-t);position:absolute;right:18px;top:50%;transform:translateY(-50%);
+  font-size:11px;letter-spacing:.12em;color:var(--dim);white-space:nowrap;opacity:0;transition:.25s;pointer-events:none;
+}
+.dots a:hover::after{opacity:1}
+.dots a:hover{border-color:var(--gold)}
+.dots a.on{background:var(--gold);border-color:var(--gold);box-shadow:0 0 12px rgba(201,162,39,.5)}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,56px);position:relative;z-index:3}
+section{position:relative;padding:clamp(72px,9vw,132px) 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:none}
+.kicker{
+  font-size:12px;letter-spacing:.3em;color:var(--gold);margin:0 0 18px;font-weight:500;
+  display:flex;align-items:center;gap:14px;
+}
+.kicker::before{content:"";width:26px;height:1px;background:var(--gold);opacity:.7}
+h2{
+  font-family:var(--serif);font-weight:400;color:var(--cream);
+  font-size:clamp(30px,3.7vw,54px);line-height:1.28;margin:0 0 22px;letter-spacing:.01em;
+}
+.lede{font-size:clamp(15px,1.25vw,18px);line-height:1.95;color:var(--text);max-width:62ch;margin:0 0 8px}
+.note{font-size:13.5px;color:var(--mute);line-height:1.8;margin:0}
+.small{font-size:12.5px;color:var(--mute);letter-spacing:.04em}
+.rule{height:1px;background:var(--line);margin:44px 0}
+mark{background:none;color:var(--teal)}
+
+figure{margin:0}
+figure img{
+  width:100%;height:auto;display:block;border:1px solid rgba(232,220,200,.12);
+  background:#0d0d0e;transition:transform .6s cubic-bezier(.2,.7,.2,1),border-color .4s;
+  cursor:zoom-in;
+}
+figure:hover img{transform:scale(1.012);border-color:rgba(201,162,39,.35)}
+figcaption{font-size:12px;color:var(--mute);letter-spacing:.06em;margin-top:10px;line-height:1.7}
+
+[data-r]{opacity:0;transform:translateY(20px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+[data-r].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  [data-r]{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:0;border-top:none;overflow:hidden}
+.hero-bg{position:absolute;inset:0 0 0 30%;z-index:0}
+.hero-bg img,.hero-bg video{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:saturate(.92) contrast(1.02)}
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,#0A0A0B 0%,rgba(10,10,11,.92) 18%,rgba(10,10,11,.35) 52%,rgba(10,10,11,.15) 100%),
+             linear-gradient(0deg,#0A0A0B 0%,transparent 35%);
+}
+.hero-inner{position:relative;z-index:3;width:100%;max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.eyebrow{font-size:12px;letter-spacing:.36em;color:var(--gold);margin:0 0 26px}
+.hero h1{
+  font-family:var(--serif);font-weight:400;color:var(--cream);
+  font-size:clamp(56px,8.6vw,132px);line-height:1.03;margin:0;letter-spacing:.01em;
+}
+.hero-sub{margin:26px 0 0;font-size:clamp(15px,1.5vw,22px);color:var(--dim);letter-spacing:.06em}
+.hero-stats{display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,66px);margin:clamp(40px,6vw,74px) 0 0}
+.hero-stats div{min-width:80px}
+.hero-stats b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,52px);color:var(--cream);line-height:1.1}
+.hero-stats span{font-size:12px;letter-spacing:.22em;color:var(--mute)}
+.hero-foot{display:flex;flex-wrap:wrap;align-items:center;gap:26px;margin-top:clamp(38px,5vw,60px)}
+.hero-by{font-size:14px;letter-spacing:.12em;color:var(--dim);margin:0}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border:1px solid var(--line2);
+  font-size:13px;letter-spacing:.14em;color:var(--cream);background:transparent;cursor:pointer;
+  transition:.35s;font-family:var(--sans);
+}
+.btn:hover{border-color:var(--gold);color:#fff;background:rgba(201,162,39,.08)}
+.btn.gold{border-color:rgba(201,162,39,.55);color:var(--gold)}
+.btn.gold:hover{background:var(--gold);color:#12100a}
+.scroll-cue{
+  position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:4;
+  font-size:11px;letter-spacing:.28em;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.scroll-cue i{display:block;width:1px;height:34px;background:linear-gradient(180deg,var(--gold),transparent);animation:drop 2.4s infinite}
+@keyframes drop{0%{opacity:0;transform:scaleY(.2)}40%{opacity:1}100%{opacity:0;transform:scaleY(1)}}
+
+.problem{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.2fr);gap:clamp(36px,5vw,84px)}
+.problem h2{font-size:clamp(34px,4.6vw,66px);line-height:1.18;margin-bottom:26px}
+.pull{
+  margin:34px 0 0;padding-left:20px;border-left:2px solid var(--gold);
+  font-size:clamp(16px,1.45vw,20px);line-height:1.85;color:var(--teal);
+}
+.pull em{font-style:normal;color:var(--cream)}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.2vw,34px)}
+.tool{border-top:1px solid var(--line2);padding-top:18px}
+.tool h3{font-family:var(--serif);font-weight:400;font-size:17px;color:var(--cream);margin:0 0 18px;letter-spacing:.04em}
+.tool dl{margin:0}
+.tool dt{font-size:13.5px;color:var(--gold);letter-spacing:.04em;margin-top:18px}
+.tool dd{margin:4px 0 0;font-size:13.5px;line-height:1.8;color:var(--body)}
+.tool:nth-child(1){border-top-color:rgba(201,162,39,.75)}
+.tool:nth-child(2){border-top-color:rgba(201,162,39,.32)}
+.tool:nth-child(3){border-top-color:rgba(127,184,196,.38)}
+
+.specs{
+  margin-top:clamp(44px,5vw,70px);background:var(--bg2);border-top:1px solid var(--line2);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+}
+.spec{padding:26px clamp(16px,2.2vw,32px);border-left:1px solid var(--line)}
+.spec:first-child{border-left:none}
+.spec .lab{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.24em;color:var(--mute)}
+.spec .lab b{color:var(--gold);font-weight:400;letter-spacing:.06em}
+.spec .model{display:block;font-family:var(--mono);font-size:14px;color:var(--teal);margin:10px 0 6px;letter-spacing:.01em;word-break:break-all}
+.spec .par{font-size:13px;color:var(--body);line-height:1.7}
+.footnote{font-size:13px;color:var(--mute);margin-top:26px;line-height:1.8}
+
+.notes3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px);margin-top:clamp(30px,4vw,48px)}
+.notes3 .n{display:flex;gap:14px}
+.notes3 .no{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em;padding-top:4px}
+.notes3 h4{margin:0 0 6px;font-size:15px;font-weight:500;color:var(--cream);letter-spacing:.06em}
+.notes3 p{margin:0;font-size:13.5px;line-height:1.8;color:var(--body)}
+
+.site{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px);margin-top:clamp(40px,5vw,64px);align-items:start}
+.site figure img{aspect-ratio:16/9;object-fit:cover;object-position:top left}
+.site-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px);margin-top:clamp(26px,3vw,38px)}
+.site-stats>div{display:flex;align-items:baseline;gap:14px;border-top:1px solid var(--line);padding-top:12px}
+.site-stats b{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.8vw,40px);color:var(--gold);line-height:1.15}
+.site-stats span{font-size:11.5px;letter-spacing:.2em;color:var(--mute)}
+
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(10px,1.4vw,22px);margin:0 0 clamp(44px,5vw,64px)}
+.step{border-top:1px solid rgba(232,220,200,.16);padding-top:14px}
+.step b{display:block;font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em;margin-bottom:8px;font-weight:400}
+.step h4{margin:0 0 8px;font-size:14.5px;font-weight:500;color:var(--cream);letter-spacing:.04em}
+.step p{margin:0;font-size:12.5px;line-height:1.7;color:var(--mute)}
+
+.prompt{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:clamp(24px,3.4vw,52px);align-items:start}
+.code{background:#0d0e0c;border:1px solid rgba(232,220,200,.12);padding:clamp(14px,1.8vw,24px);overflow:auto}
+.code pre{margin:0;font-family:var(--mono);font-size:12.5px;line-height:1.75;color:#BFC6B4;white-space:pre;tab-size:2}
+.code .cap{font-size:11px;letter-spacing:.2em;color:var(--gold);margin-bottom:10px}
+.code+.code{margin-top:14px}
+.plist .item{padding:0 0 18px}
+.plist h4{margin:0 0 4px;font-size:14.5px;color:var(--gold);letter-spacing:.06em;font-weight:500}
+.plist p{margin:0;font-size:13.5px;line-height:1.8;color:var(--body)}
+.strip4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1vw,14px);margin-top:clamp(34px,4vw,52px)}
+.strip4 figure img{aspect-ratio:16/9;object-fit:cover}
+
+.refs{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.4vw,20px)}
+.refs figure img{aspect-ratio:3/4;object-fit:cover}
+.refs figcaption{font-size:11.5px;letter-spacing:.06em;margin-top:8px;color:var(--dim);text-align:center}
+.refgrid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(30px,4vw,60px);margin-top:clamp(40px,5vw,60px);align-items:start}
+.lesson{margin:0;padding-left:18px;border-left:2px solid var(--gold);color:var(--teal);font-size:clamp(15px,1.4vw,19px);line-height:1.85}
+.years{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,26px)}
+.year{border-top:1px solid rgba(232,220,200,.18);padding-top:14px}
+.year b{font-family:var(--serif);font-weight:400;font-size:clamp(18px,1.8vw,24px);color:var(--cream);display:block;line-height:1.3}
+.year i{font-style:normal;font-size:12px;color:var(--dim);display:block;margin:4px 0 8px}
+.year p{margin:0;font-size:13.5px;line-height:1.65;color:var(--body)}
+.year span{display:block;margin-top:6px;font-family:var(--mono);font-size:11px;color:var(--mute)}
+
+.qc-bottom{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(28px,4vw,58px);margin-top:clamp(36px,4.4vw,58px);align-items:start}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th:nth-child(2){width:29%}
+thead th:nth-child(3){width:31%}
+thead th{
+  text-align:left;font-weight:500;color:var(--mute);font-size:11px;letter-spacing:.2em;
+  padding:0 10px 12px 0;border-bottom:1px solid var(--line2);
+}
+tbody td{padding:14px 10px 14px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.65}
+tbody tr:hover td{background:rgba(232,220,200,.02)}
+td.q{color:var(--cream);font-size:13.5px;width:23%}
+td.r{color:var(--teal);font-size:12.5px;text-align:right;white-space:nowrap;width:16%}
+.qc .after{margin-top:26px}
+.qc .after p{font-size:13.5px;line-height:1.8;margin:0 0 10px}
+.qc .after p b{color:var(--gold);font-weight:500;margin-right:8px;letter-spacing:.08em}
+.qc .verdict{margin-top:22px;font-size:13.5px;color:var(--teal);letter-spacing:.02em}
+
+.case{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(26px,3.6vw,54px);padding:clamp(34px,4.4vw,56px) 0;border-top:1px solid var(--line)}
+.case:first-of-type{border-top:none;padding-top:0}
+.case .idx{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.16em;margin-bottom:10px}
+.case h3{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.1vw,29px);color:var(--cream);margin:0 0 14px;line-height:1.35}
+.case .lead{font-size:14px;line-height:1.85;color:var(--body);margin:0 0 14px}
+.case .fix{font-size:13.5px;line-height:1.85;color:var(--text);margin:0 0 16px;padding-left:14px;border-left:1px solid rgba(201,162,39,.45)}
+.case .rerun{font-size:12px;color:var(--mute);line-height:1.8;margin:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.2vw,14px)}
+.pair figure img{aspect-ratio:16/9;object-fit:cover}
+.tag{display:inline-block;font-size:10.5px;letter-spacing:.16em;padding:3px 8px;margin-bottom:8px;border:1px solid currentColor}
+.tag.bad{color:#D98A7A}
+.tag.good{color:var(--teal)}
+
+.stills{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(8px,1vw,14px)}
+.stills figure img{aspect-ratio:16/9;object-fit:cover}
+.stills figcaption{font-size:10.5px;margin-top:6px;letter-spacing:.04em}
+.review{display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:clamp(26px,4vw,58px);margin-top:clamp(46px,6vw,76px);align-items:start}
+.closing{font-family:var(--serif);font-size:clamp(24px,2.6vw,34px);color:var(--cream);line-height:1.45;margin:0 0 18px}
+.review h4{font-size:12px;letter-spacing:.24em;margin:0 0 14px;font-weight:500}
+.review h4.good{color:var(--teal)}
+.review h4.again{color:var(--gold)}
+.review ul{list-style:none;margin:0;padding:0}
+.review li{font-size:13.5px;line-height:2.1;color:var(--body);padding-left:14px;position:relative}
+.review li::before{content:"";position:absolute;left:0;top:.95em;width:5px;height:1px;background:var(--mute)}
+.rationale{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(28px,4vw,64px);margin-top:clamp(36px,4vw,56px)}
+.ra-item{padding:26px 0 30px;border-top:1px solid var(--line2)}
+.ra-item .no{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em;display:block;margin-bottom:12px}
+.ra-item h3{font-family:var(--serif);font-weight:400;font-size:clamp(18px,1.6vw,22px);color:var(--cream);margin:0 0 12px;line-height:1.4}
+.ra-item p{margin:0;font-size:14.5px;line-height:1.8;color:var(--body)}
+footer{border-top:1px solid var(--line);padding:38px 0 56px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer p{margin:0;font-size:12px;color:var(--mute);letter-spacing:.08em}
+.totop{font-size:12px;letter-spacing:.16em;color:var(--dim);border-bottom:1px solid var(--line2);padding-bottom:2px}
+.totop:hover{color:var(--gold);border-color:var(--gold)}
+
+.lb{position:fixed;inset:0;z-index:90;background:rgba(6,6,7,.94);display:none;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:92vh;border:1px solid rgba(232,220,200,.2)}
+.modal{position:fixed;inset:0;z-index:95;background:rgba(6,6,7,.96);display:none;align-items:center;justify-content:center;padding:5vh 4vw}
+.modal.on{display:flex}
+.modal-inner{width:min(1200px,100%)}
+.modal video{width:100%;background:#000;border:1px solid rgba(232,220,200,.15)}
+.modal p{font-size:12px;color:var(--mute);margin:12px 0 0;line-height:1.7}
+.x{position:absolute;top:18px;right:24px;width:40px;height:40px;border:1px solid var(--line2);background:none;color:var(--cream);font-size:20px;cursor:pointer;line-height:1}
+.x:hover{border-color:var(--gold);color:var(--gold)}
+.clips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.clip{background:none;border:1px solid var(--line2);color:var(--body);font-size:12px;letter-spacing:.06em;padding:7px 13px;cursor:pointer;font-family:var(--sans);transition:.25s}
+.clip:hover{border-color:var(--gold);color:var(--cream)}
+.clip.on{border-color:var(--gold);color:var(--gold);background:rgba(201,162,39,.08)}
+
+@media (max-width:1080px){
+  .problem{grid-template-columns:1fr}
+  .tools{grid-template-columns:repeat(3,1fr)}
+  .cases-grid,.qc,.prompt,.refgrid{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(4,1fr)}
+  .refs{grid-template-columns:repeat(3,1fr)}
+  .site{grid-template-columns:1fr 1fr}
+  .site-stats{grid-template-columns:repeat(3,1fr)}
+  .stills{grid-template-columns:repeat(3,1fr)}
+  .review{grid-template-columns:1fr 1fr}
+  .review .closing-wrap{grid-column:1/-1}
+  .dots{display:none}
+}
+@media (max-width:760px){
+  body{font-size:15px}
+  .hero-bg{inset:0}
+  .hero-bg::after{background:linear-gradient(0deg,#0A0A0B 8%,rgba(10,10,11,.72) 45%,rgba(10,10,11,.45) 100%)}
+  .hero{min-height:92svh}
+  .hero-stats{gap:26px}
+  .hero-foot{gap:16px}
+  .tools{grid-template-columns:1fr;gap:26px}
+  .specs{grid-template-columns:1fr}
+  .spec{border-left:none;border-top:1px solid var(--line)}
+  .spec:first-child{border-top:none}
+  .notes3{grid-template-columns:1fr;gap:22px}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .strip4{grid-template-columns:1fr 1fr}
+  .refs{grid-template-columns:repeat(2,1fr)}
+  .site{grid-template-columns:1fr}
+  .site-stats{grid-template-columns:1fr}
+  .case{grid-template-columns:1fr}
+  .stills{grid-template-columns:repeat(2,1fr)}
+  .review{grid-template-columns:1fr}
+  .years{grid-template-columns:1fr}
+  .rationale{grid-template-columns:1fr}
+  table{font-size:12.5px}
+  thead{display:none}
+  tbody td{display:block;border:none;padding:0 0 6px}
+  tbody tr{display:block;border-bottom:1px solid var(--line);padding:16px 0}
+  td.q{width:auto;font-size:14px}
+  td.r{text-align:left;width:auto}
+  td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;letter-spacing:.18em;color:var(--mute);margin-bottom:3px}
+  .topbar{height:48px}
+  .brand span{display:none}
+}
+</style>
+<noscript><style>[data-r]{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<div id="bar"></div>
+
+<header class="topbar">
+  <div class="brand">爱在海棠<span>AI SHORT SERIES · 2026</span></div>
+  <div class="top-index"><b id="cur">01</b> / 07</div>
+</header>
+
+<nav class="dots" aria-label="章节导航">
+  <a href="#problem" data-t="题目" data-i="1"></a>
+  <a href="#site"    data-t="实景" data-i="2"></a>
+  <a href="#method"  data-t="方法" data-i="3"></a>
+  <a href="#cast"    data-t="卡司" data-i="4"></a>
+  <a href="#qc"      data-t="质检" data-i="5"></a>
+  <a href="#stills"  data-t="成片" data-i="6"></a>
+  <a href="#rationale" data-t="创作" data-i="7"></a>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-bg"><video autoplay muted loop playsinline src="../assets/cases/05-haitang-667431792352f19f.mp4"></video></div>
+  <div class="hero-inner">
+    <p class="eyebrow">AI SHORT SERIES · 2026</p>
+    <h1>爱在<br>海棠</h1>
+    <p class="hero-sub">五集 AI 短剧 + 特别篇，为三亚海棠湾婚旅小镇定制</p>
+    <div class="hero-stats">
+      <div><b>5+1</b><span>集</span></div>
+      <div><b>162</b><span>镜</span></div>
+      <div><b>29</b><span>场</span></div>
+      <div><b>20</b><span>实景点位</span></div>
+    </div>
+    <div class="hero-foot">
+      <p class="hero-by">王嘉睿　·　编剧 / 分镜 / 提示词 / 锁脸 / 调色 / 剪辑</p>
+      <a class="btn gold" href="#problem">开始阅读</a>
+      <button class="btn" data-video>▶　看片段镜头</button>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#problem">SCROLL<i></i></a>
+</section>
+
+<!-- ============ 01 题目 ============ -->
+<section id="problem">
+  <div class="wrap">
+    <div class="problem">
+      <div data-r>
+        <p class="kicker">01 / 题目与工具</p>
+        <h2>一段三十年前的错过，<br>落到一片真实的海棠湾</h2>
+        <p class="lede">
+          给三亚「爱在海棠国际婚旅小镇」做的文旅短剧。苏画（72 岁画师）与陆崇山（74 岁照相师傅）
+          三十二年前在海棠湾错过，她忘了他的名字和样子，只记得那一阵海风。孙女许砚带着一张没有人的
+          旧照片回来寻人，遇见了陆崇山的孙子陆野。全片 162 个镜头，全部由 AI 生成，但场景一半来自实拍。
+        </p>
+        <p class="pull">
+          真正的问题不是「生成好看的海」，而是——<br>
+          <em>怎样让「三十年前的遗憾」在真实的海棠湾落地，又不让观众出戏地看见婚旅小镇。</em>
+        </p>
+        <p class="lede" style="margin-top:32px">现当代线走实景，年代线走 AI。一条线划下来，20 个实景点位顶掉全剧约一半的场景生成量。</p>
+        <p class="small" style="margin-top:6px">五集正片 29 场 162 镜 + 特别篇 5 镜，横屏 16:9，普通话。</p>
+        <p class="footnote">交付物还包括：五集可移植的分镜工作包（供其他电脑用同一工作流出片）、第一集剪映工程、清新青橙调色。</p>
+      </div>
+
+      <div class="tools" data-r>
+        <div class="tool">
+          <h3>生成模型</h3>
+          <dl>
+            <dt>MiniMax H3 · ref2va</dt>
+            <dd>参考图生视频，六段式提示词，单镜 5–9 秒。</dd>
+            <dt>FLUX.1-dev fp8</dt>
+            <dd>定场图与定妆图，26 步，1024 见方。</dd>
+            <dt>悟影 AI API</dt>
+            <dd>卡司定妆与 AI 辅助背景。</dd>
+          </dl>
+        </div>
+        <div class="tool">
+          <h3>一致性与调色</h3>
+          <dl>
+            <dt>facelock 锁脸</dt>
+            <dd>纯 ONNX，检测 + 512 维身份 + 换脸，跨五集锁同一个人。</dd>
+            <dt>青橙青春调色</dt>
+            <dd>分通道 curves，阴影注入青蓝、高光留暖金。</dd>
+            <dt>Telea inpaint</dt>
+            <dd>逐帧去疤，不伤周边皮肤。</dd>
+          </dl>
+        </div>
+        <div class="tool">
+          <h3>自建脚本 · Python</h3>
+          <dl>
+            <dt>run_video2 / build_prompts</dt>
+            <dd>六段式拼装、批量提交、断点续跑。</dd>
+            <dt>lock_faces / remove_scar</dt>
+            <dd>锁脸与去疤的逐帧管道。</dd>
+            <dt>make_jianying_draft</dt>
+            <dd>直接写剪映可编辑工程（AES 加密草稿）。</dd>
+            <dt>build_portable</dt>
+            <dd>把单集打包成可移植工作包。</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="specs" data-r>
+      <div class="spec">
+        <div class="lab"><span>定场图 · 定妆图</span><b>162 张</b></div>
+        <code class="model">FLUX.1-dev fp8 · 悟影 AI</code>
+        <p class="par">每镜一张定场图，全部锁脸 + 青橙调色</p>
+      </div>
+      <div class="spec">
+        <div class="lab"><span>镜头视频</span><b>162 条</b></div>
+        <code class="model">MiniMax H3 ref2va · fl2va_pruned_w6a8</code>
+        <p class="par">1344×768 · 8 步 · 5–9 s · 参考图锁身份</p>
+      </div>
+      <div class="spec">
+        <div class="lab"><span>实景底图</span><b>61 张</b></div>
+        <code class="model">现场拍摄 · 交付 20 点位</code>
+        <p class="par">8 建筑室内 + 12 街区老巷</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 实景 ============ -->
+<section id="site">
+  <div class="wrap">
+    <div data-r>
+      <p class="kicker">02 / 实景与场景</p>
+      <h2>一半实拍，一半生成</h2>
+      <p class="lede">
+        客户给了 61 张现场照，全部在「爱在海棠国际婚旅小镇」及相邻老片区。我把它们编成 20 个点位：
+        凡是「白墙、玻璃、格栅、砖墙、灰瓦、婚纱」的镜头走实景，凡是「1994 年的渔村、海上落日、黄昏沙滩」的镜头走 AI。
+      </p>
+    </div>
+
+    <div class="site" data-r>
+      <figure><img src="../assets/cases/05-haitang-78f10ad447a84232.jpg" alt="游客接待中心主立面"><figcaption>P1 游客接待中心 · 全剧唯一一次完整露出基地立面</figcaption></figure>
+      <figure><img src="../assets/cases/05-haitang-4228a3a7b272a1d7.jpg" alt="露天仪式区"><figcaption>B9 露天仪式区 · 婚礼真正发生的地方</figcaption></figure>
+      <figure><img src="../assets/cases/05-haitang-230e9645e280f816.jpg" alt="喜街椰影石板路"><figcaption>B1 喜街 · 全剧最好的一条「找人」的路</figcaption></figure>
+      <figure><img src="../assets/cases/05-haitang-2c061e43c16f9f82.jpg" alt="内部巷道逆光"><figcaption>B2 内部巷道 · 青黑砖墙、灰瓦檐</figcaption></figure>
+      <figure><img src="../assets/cases/05-haitang-d9bf1aeba303b068.jpg" alt="黑砖门柱灰瓦院门"><figcaption>B5 黑砖门柱 · 陆崇山那道院门</figcaption></figure>
+      <figure><img src="../assets/cases/05-haitang-0f8d1b6276e48d07.jpg" alt="小镇黄昏"><figcaption>B7 小镇黄昏 · 全剧黄昏定调</figcaption></figure>
+    </div>
+
+    <div class="notes3" data-r>
+      <div class="n"><span class="no">01</span><div><h4>现当代线走实景</h4><p>工作站、街巷、婚纱馆、仪式区——实拍比生成真实十倍，也把基地完整亮给观众看。</p></div></div>
+      <div class="n"><span class="no">02</span><div><h4>年代线走 AI</h4><p>1994 年的渔村、海上落日、黄昏沙滩，现场没有，交给 AI 生成，只做 3–4 镜背影与远景。</p></div></div>
+      <div class="n"><span class="no">03</span><div><h4>实景是「门牌」</h4><p>基地立面只出现一次，后面内景全压在门厅和白墙里，反而显得这个基地比实际更大。</p></div></div>
+    </div>
+
+    <div class="site-stats" data-r>
+      <div><b>61</b><span>现场原图</span></div>
+      <div><b>20</b><span>可交付点位</span></div>
+      <div><b>≈½</b><span>省下的生成量</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 方法 ============ -->
+<section id="method">
+  <div class="wrap">
+    <div data-r>
+      <p class="kicker">03 / 方法与提示词</p>
+      <h2>七步，然后每一镜都写六个段落</h2>
+    </div>
+
+    <div class="steps" data-r>
+      <div class="step"><b>01</b><h4>先写剧本</h4><p>写可以拍的动作，不写情绪</p></div>
+      <div class="step"><b>02</b><h4>卡司定妆</h4><p>五位主角，一人一张定妆图</p></div>
+      <div class="step"><b>03</b><h4>定场图</h4><p>每镜一张，锁场景与构图</p></div>
+      <div class="step"><b>04</b><h4>锁脸</h4><p>facelock 跨集锁同一个人</p></div>
+      <div class="step"><b>05</b><h4>六段式提示词</h4><p>H3 ref2va，逐镜精写</p></div>
+      <div class="step"><b>06</b><h4>出片调色</h4><p>青橙青春，阴影青、高光金</p></div>
+      <div class="step"><b>07</b><h4>剪映工程</h4><p>直接写可编辑草稿</p></div>
+    </div>
+
+    <div class="prompt">
+      <div data-r>
+        <div class="code">
+          <div class="cap">① 主体与保留（六段式 · H3 ref2va）</div>
+<pre>subject_definitions:
+  &lt;Subject 1&gt; (苏画) is the elderly woman in &lt;Picture 1&gt;,
+      72, silver hair in a loose low bun, gold-rimmed glasses…
+  &lt;Subject 2&gt; (陆崇山) is the elderly man in &lt;Picture 1&gt;,
+      74, short white hair, a thin weathered face…
+summary:
+  [reference generation] one continuous shot of the two of them…
+retention_analysis:
+  &lt;Subject 1&gt;: fully_preserved — face shape, the low bun, the glasses.
+  &lt;Subject 2&gt;: fully_preserved — face shape, the white hair.</pre>
+        </div>
+        <div class="code">
+          <div class="cap">② 描述与声音</div>
+<pre>detailed_description:
+  The sun sits above the horizon, backlighting the subjects…
+  [Shot 1] A close two-shot frames the two of them…
+overall_soundscape: surf and wind…
+non_diegetic_music: sparse piano notes at a slow tempo…</pre>
+        </div>
+      </div>
+
+      <div class="plist" data-r>
+        <div class="item"><h4>01　主体定义</h4><p>谁、几岁、长什么样、穿什么——先把人钉死。</p></div>
+        <div class="item"><h4>02　保留分析</h4><p>告诉模型哪些特征必须留着，等于给它一张核对清单。</p></div>
+        <div class="item"><h4>03　参考图顺序</h4><p>实景底图 → 定场图（锁脸）→ 道具定版，顺序固定。</p></div>
+        <div class="item"><h4>04　构图不锁</h4><p>构图由文字描述决定，定场图只当场景与样貌参考。</p></div>
+        <p class="note">162 镜的提示词全部逐镜手写，不是模板套用——因为同一招式在同一部剧里只能用一次。</p>
+      </div>
+    </div>
+
+    <div class="strip4" data-r>
+      <figure><img src="../assets/cases/05-haitang-736436c6a6438721.jpg" alt="海边长椅"><figcaption>海边长椅</figcaption></figure>
+      <figure><img src="../assets/cases/05-haitang-b682b2983fffcb02.jpg" alt="露天仪式区"><figcaption>露天仪式区</figcaption></figure>
+      <figure><img src="../assets/cases/05-haitang-201693a58da3f5a1.jpg" alt="陆崇山小院"><figcaption>陆崇山小院</figcaption></figure>
+      <figure><img src="../assets/cases/05-haitang-5603b9d3739dc601.jpg" alt="工作站照片墙"><figcaption>工作站照片墙</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 卡司 ============ -->
+<section id="cast">
+  <div class="wrap">
+    <div data-r>
+      <p class="kicker">04 / 卡司与定场图</p>
+      <h2>五位主角，两张脸跨越三十二年</h2>
+    </div>
+
+    <div class="refs" data-r>
+      <figure><img src="../assets/cases/05-haitang-df30792430aa34e0.jpg" alt="许砚"><figcaption>许砚 · 24 广告文案</figcaption></figure>
+      <figure><img src="../assets/cases/05-haitang-cf7bf4b589f15f11.jpg" alt="陆野"><figcaption>陆野 · 26 婚旅摄影师</figcaption></figure>
+      <figure><img src="../assets/cases/05-haitang-5acf6c56f35956e2.jpg" alt="陆崇山"><figcaption>陆崇山 · 74 照相师傅</figcaption></figure>
+      <figure><img src="../assets/cases/05-haitang-2d13199d692addf1.jpg" alt="苏画"><figcaption>苏画 · 72 画师</figcaption></figure>
+      <figure><img src="../assets/cases/05-haitang-5e7ca429aca46695.jpg" alt="陈姐"><figcaption>陈姐 · 48 工作站</figcaption></figure>
+    </div>
+
+    <div class="refgrid">
+      <div data-r>
+        <p class="lede">
+          两位老人的年轻版只在闪回里出现 3–4 镜，全部用背影、侧影、远景、手部，不给正脸——
+          既省钱，又不会崩。锁脸只锁「现在」的五张脸，跨五集一致。
+        </p>
+        <p class="lesson">教训：老人角色换脸相似度上限约 0.5。<br>与其死磕，不如让年轻版永远只给背影。</p>
+        <figure style="margin-top:34px">
+          <img src="../assets/cases/05-haitang-9d2473f534c857ce.jpg" alt="第一集 陆野偷拍">
+          <figcaption>第一集 · 陆野在巷口偷拍许砚（成片截图）</figcaption>
+        </figure>
+      </div>
+
+      <div data-r>
+        <div class="years">
+          <div class="year"><b>现在</b><i>主角线</i><p>许砚、陆野、陈姐</p><span>现当代 · 实景</span></div>
+          <div class="year"><b>现在</b><i>老人线</i><p>陆崇山、苏画</p><span>海边 · 老宅 · AI</span></div>
+          <div class="year"><b>1994 夏</b><i>三十二年前</i><p>两人年轻版，只有背影</p><span>年代线 · AI 闪回</span></div>
+        </div>
+        <p class="note" style="margin-top:28px">
+          每镜只挂对应角色的定妆图；人物英文外观锚点写进每一条视频提示词，锁脸前再用 facelock 逐帧校准。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 质检 ============ -->
+<section id="qc">
+  <div class="wrap">
+    <div data-r>
+      <p class="kicker">05 / 质检与返工</p>
+      <h2>把「不对」翻译成可执行的动作</h2>
+    </div>
+
+    <div data-r>
+      <table>
+        <thead>
+          <tr><th>要解决的问题</th><th>怎么判定</th><th>用了什么手段</th><th style="text-align:right">结果</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="q" data-l="问题">两集影调不统一</td><td data-l="判定">第一集发灰、第二集青橙</td><td data-l="手段">分通道 curves 重调，阴影注青蓝、高光留暖金</td><td class="r" data-l="结果">迭代 4 版定稿</td></tr>
+          <tr><td class="q" data-l="问题">男主脸上疤太明显</td><td data-l="判定">近景大脸太阳穴有道疤</td><td data-l="手段">源头删提示词 + Telea inpaint 逐帧去疤</td><td class="r" data-l="结果">两集 3928 帧去净</td></tr>
+          <tr><td class="q" data-l="问题">人物跨镜不一样</td><td data-l="判定">embed 相似度 &lt; 0.24</td><td data-l="手段">facelock 逐帧换脸 + 英文外观锚点</td><td class="r" data-l="结果">五集锁脸</td></tr>
+          <tr><td class="q" data-l="问题">换电脑没法复现</td><td data-l="判定">缺场景底图、缺模型</td><td data-l="手段">五集打包成可移植工作包 + 自部署脚本</td><td class="r" data-l="结果">5 包 + 特别篇</td></tr>
+          <tr><td class="q" data-l="问题">要可编辑工程</td><td data-l="判定">后台拼接不可接受</td><td data-l="手段">直接写剪映 AES 加密草稿三件套</td><td class="r" data-l="结果">剪映工程</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="qc-bottom">
+      <div class="after" data-r>
+        <p><b>影调统一</b>白墙在青橙曲线下最容易发脏，试了 colorbalance 会污染白墙，最后改用 curves 分通道：阴影段单独注入青蓝，高光段留暖金。</p>
+        <p><b>去疤</b>先改源头（删掉提示词里的 scar），再对成品逐帧 inpaint；不依赖身份识别，对所有近景大脸统一处理，对无疤者无害。</p>
+        <p><b>可移植</b>五集各打一个工作包，附定场图、卡司、道具定版、脚本与部署说明，别的电脑装上模型就能出相同主角与色调。</p>
+        <p class="verdict">问题都落到「改提示词 / 改脚本 / 换模型」这三类动作上，没有一条是靠再抽一次卡碰运气。</p>
+      </div>
+      <div data-r>
+        <div class="code">
+          <div class="cap">grade.py · 青橙青春曲线</div>
+<pre>curves = dict(
+  red   = "0/0 0.2/0.13 0.45/0.47 0.7/0.74 1/1",
+  green = "0/0 0.2/0.18 0.5/0.5 1/1",
+  blue  = "0/0.06 0.2/0.30 0.5/0.47 0.75/0.70 1/0.95",
+)
+eq = "saturation=1.30:contrast=1.08:brightness=-0.015"</pre>
+        </div>
+        <p class="note" style="margin-top:14px">阴影段蓝通道抬高、红通道压低，青蓝进阴影；高光留暖金，对应「清新青橙青春」。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 特别篇 ============ -->
+<!-- ============ 06 成片 ============ -->
+<section id="stills">
+  <div class="wrap">
+    <div data-r>
+      <p class="kicker">06 / 成片与复盘</p>
+      <h2>剧照</h2>
+      <p class="small" style="letter-spacing:.14em">五集正片 · 29 场 162 镜 · 特别篇 44″</p>
+    </div>
+
+    <div class="stills" data-r style="margin-top:34px">
+      <figure><img src="../assets/cases/05-haitang-c817f3277faca0d3.jpg" alt="一张没有人的照片"><figcaption>一张没有人的照片</figcaption></figure>
+      <figure><img src="../assets/cases/05-haitang-c8a609dc732f41aa.jpg" alt="许砚街头"><figcaption>许砚回到海棠湾</figcaption></figure>
+      <figure><img src="../assets/cases/05-haitang-9d2473f534c857ce.jpg" alt="陆野偷拍"><figcaption>巷口偷拍</figcaption></figure>
+      <figure><img src="../assets/cases/05-haitang-5603b9d3739dc601.jpg" alt="照片墙"><figcaption>工作站照片墙</figcaption></figure>
+      <figure><img src="../assets/cases/05-haitang-b45ab610ab72fae7.jpg" alt="老人握手"><figcaption>特别篇 · 握手</figcaption></figure>
+    </div>
+
+    <div class="review">
+      <div class="closing-wrap" data-r>
+        <p class="closing">162 个镜头，<br>一半实拍，一半生成。</p>
+        <p class="small">王嘉睿　·　2026　·　为三亚海棠湾婚旅小镇定制</p>
+        <button class="btn gold" data-video style="margin-top:22px">▶　看片段镜头</button>
+      </div>
+      <div data-r>
+        <h4 class="good">有效的事</h4>
+        <ul>
+          <li>实景当门牌，AI 当年代</li>
+          <li>定场图锁场景，提示词锁动作</li>
+          <li>把「不好看」翻译成可测的数</li>
+          <li>把单集打包成可移植工作包</li>
+        </ul>
+      </div>
+      <div data-r>
+        <h4 class="again">如果重来</h4>
+        <ul>
+          <li>老人年轻版干脆不给正脸</li>
+          <li>定场图映射自动校验</li>
+          <li>特别篇从第一版就直接走文生</li>
+          <li>判死标准第一镜就定好</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 创作阐述 ============ -->
+<section id="rationale">
+  <div class="wrap">
+    <div data-r>
+      <p class="kicker">07 / 创作阐述</p>
+      <h2>为什么这么写，为什么这么设</h2>
+      <p class="lede">六个创作决策，每一个都对应一个「如果不这样，片子会怎样」的反问。</p>
+    </div>
+    <div class="rationale" data-r>
+      <div class="ra-item"><span class="no">01</span><h3>为什么是「错过」，不是「重逢」</h3><p>文旅片最容易拍成圆满，但遗憾才有张力。开场一句「忘了他的名字，只记得那阵海风」，把遗憾藏进一件看得见的东西——一张没有人的照片。</p></div>
+      <div class="ra-item"><span class="no">02</span><h3>为什么「错过」有物理原因</h3><p>他白天照相、夜里赶海，她白天写生、黄昏收画夹，两套时间表永不重叠。比「我回来时她刚走」具体一百倍，而且可拍。</p></div>
+      <div class="ra-item"><span class="no">03</span><h3>为什么是记忆在流失</h3><p>不写病名，只写锅烧穿、忘名字、每天念叨「今天风不对」。倒计时是真的，又与「只记得那阵海风」闭环——最后她能认出的，就是那阵风。</p></div>
+      <div class="ra-item"><span class="no">04</span><h3>为什么靠半张画认人</h3><p>三十年留一件东西，认人靠「物」不靠「脸」。一件道具焊住三条设定：他是收旧物的人、她丢了东西、三十年后由这件东西相认。</p></div>
+      <div class="ra-item"><span class="no">05</span><h3>为什么实景与 AI 各管一半</h3><p>白墙玻璃格栅婚纱走实景，1994 渔村海上落日走 AI。真实感与宣传需求同时落地，还省下一半生成量。</p></div>
+      <div class="ra-item"><span class="no">06</span><h3>为什么两代人同一种恐惧</h3><p>老人「怕自己记错了三十年」，孙女「怕奶奶自作多情」。主题不是爱情，是「怕」——这也是它不掉进甜腻的原因。</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>爱在海棠 · 五集 AI 短剧 + 特别篇 · 162 镜 · 一半实拍一半生成</p>
+    <a class="totop" href="#top">回到开头 ↑</a>
+  </div>
+</footer>
+
+<div class="lb" id="lb" aria-hidden="true"><img alt=""></div>
+
+<div class="modal" id="video" aria-hidden="true">
+  <button class="x" data-close aria-label="关闭">×</button>
+  <div class="modal-inner">
+    <video id="film" controls preload="none" poster="../assets/cases/05-haitang-b45ab610ab72fae7.jpg"></video>
+    <div class="clips">
+      <button class="clip on" data-src="../assets/cases/05-haitang-667431792352f19f.mp4">01　起身 · 握手</button>
+      <button class="clip" data-src="../assets/cases/05-haitang-9b3501f99bf4700c.mp4">02　后拉 · 男女主</button>
+      <button class="clip" data-src="../assets/cases/05-haitang-d27d12e5cbd4e153.mp4">03　谢谢你</button>
+      <button class="clip" data-src="../assets/cases/05-haitang-6855c2e9d3f23de9.mp4">04　打趣</button>
+    </div>
+    <p>片段镜头 · 特别篇 5 镜 · 清新青橙</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var bar = document.getElementById('bar');
+  var cur = document.getElementById('cur');
+  var secs = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.dots a'));
+  var order = ['problem','site','method','cast','qc','stills','rationale'];
+
+  function onScroll(){
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+    bar.style.width = (p * 100).toFixed(2) + '%';
+
+    var mid = h.scrollTop + window.innerHeight * 0.4;
+    var idx = 0;
+    secs.forEach(function(s, i){ if (s.offsetTop <= mid) idx = i; });
+    var id = secs[idx] ? secs[idx].id : 'top';
+    var n = order.indexOf(id);
+    cur.textContent = n >= 0 ? ('0' + (n + 1)) : '00';
+    dots.forEach(function(d){ d.classList.toggle('on', d.getAttribute('href') === '#' + id); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('[data-r]').forEach(function(el){ io.observe(el); });
+
+  var lb = document.getElementById('lb');
+  var lbImg = lb.querySelector('img');
+  document.querySelectorAll('figure img').forEach(function(img){
+    img.addEventListener('click', function(){
+      lbImg.src = img.src; lb.classList.add('on'); document.body.style.overflow = 'hidden';
+    });
+  });
+  function closeLb(){ lb.classList.remove('on'); document.body.style.overflow = ''; }
+  lb.addEventListener('click', closeLb);
+
+  var modal = document.getElementById('video');
+  var film = document.getElementById('film');
+  var clips = Array.prototype.slice.call(document.querySelectorAll('.clip'));
+  function openVideo(){
+    modal.classList.add('on'); document.body.style.overflow = 'hidden';
+    if(!film.getAttribute('src')){ film.src = clips[0].getAttribute('data-src'); }
+    try { film.play(); } catch(e){}
+  }
+  clips.forEach(function(c){
+    c.addEventListener('click', function(){
+      clips.forEach(function(x){ x.classList.remove('on'); });
+      c.classList.add('on');
+      film.src = c.getAttribute('data-src');
+      try { film.play(); } catch(e){}
+    });
+  });
+  function closeVideo(){
+    modal.classList.remove('on'); document.body.style.overflow = '';
+    try { film.pause(); } catch(e){}
+  }
+  document.querySelectorAll('[data-video]').forEach(function(b){ b.addEventListener('click', openVideo); });
+  document.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click', closeVideo); });
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeVideo(); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){ closeLb(); closeVideo(); }
+  });
+})();
+</script>
+
+<style id="__bk_style">
+#__bk{position:fixed;left:18px;bottom:18px;z-index:2147483646;
+display:inline-flex;align-items:center;gap:7px;padding:9px 15px 9px 13px;
+border-radius:999px;background:rgba(8,7,10,.84);border:1px solid rgba(201,162,39,.36);
+color:#E4BE5E;font:500 11px/1 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+letter-spacing:.12em;text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+opacity:.62;transition:opacity .3s ease,transform .3s ease,box-shadow .3s ease;
+box-shadow:0 6px 22px rgba(0,0,0,.5);cursor:pointer}
+#__bk:hover{opacity:1;transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.6);border-color:rgba(201,162,39,.7)}
+#__bk b{font-weight:400;font-size:13px;line-height:1;transform:translateY(-.5px)}
+@media print{#__bk{display:none!important}}
+</style>
+<a id="__bk" href="../projects/05-haitang.html">← 返回项目详情</a>
+</body>
+</html>

@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>跨越山海 · 闪耀世界 | 三亚学院形象宣传片 · 主创作</title>
+<style>
+:root{
+  --bg:#08090B;
+  --bg2:#0D0F12;
+  --ink:#E8DCC8;
+  --ink-dim:#9C9488;
+  --gold:#C9A227;
+  --cyan:#5FD3F3;
+  --violet:#7B5CFF;
+  --line:rgba(232,220,200,.13);
+  --maxw:1200px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  font-weight:300;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+
+/* ---------- 顶部条 ---------- */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 40px;
+  font-size:11px;letter-spacing:.22em;
+  background:linear-gradient(to bottom,rgba(8,9,11,.92),rgba(8,9,11,0));
+  backdrop-filter:blur(2px);
+  color:var(--ink-dim);text-transform:uppercase;
+}
+.topbar .brand{color:var(--ink);letter-spacing:.3em}
+.topbar .right{display:flex;gap:28px;align-items:center}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:101;
+  background:linear-gradient(90deg,var(--gold),var(--cyan));}
+
+/* ---------- 通用 ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 48px}
+.eyebrow{
+  font-size:11px;letter-spacing:.3em;color:var(--gold);
+  text-transform:uppercase;display:flex;align-items:center;gap:14px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);opacity:.7}
+h2{
+  font-family:"Noto Serif SC","Source Han Serif SC",serif;
+  font-weight:600;font-size:clamp(26px,3.4vw,42px);
+  letter-spacing:.02em;line-height:1.28;margin:18px 0 0;
+}
+h2 .en{
+  display:block;font-family:"Inter","Helvetica Neue",sans-serif;
+  font-weight:200;font-size:12px;letter-spacing:.34em;
+  color:var(--ink-dim);margin-top:14px;text-transform:uppercase;
+}
+.lead{
+  font-size:15.5px;line-height:2.05;color:#B6AD9F;
+  font-weight:300;letter-spacing:.02em;
+}
+section{padding:130px 0;position:relative}
+.sec-head{margin-bottom:64px}
+.rule{height:1px;background:var(--line);width:100%}
+
+/* ---------- 封面 ---------- */
+.hero{height:100vh;min-height:680px;position:relative;overflow:hidden;
+  display:flex;align-items:flex-end;padding-bottom:88px;}
+.hero-bg{position:absolute;inset:0;background:#08090B}
+.hero-bg img{transform:scale(1.06);object-position:50% 46%;filter:brightness(1.1) contrast(1.04)}
+.hero-bg video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:50% 46%;transform:scale(1.04);
+  filter:brightness(1.02) contrast(1.05) saturate(1.02);
+}
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(to top,#08090B 0%,rgba(8,9,11,.95) 14%,rgba(8,9,11,.80) 32%,rgba(8,9,11,.46) 54%,rgba(8,9,11,.10) 76%,rgba(8,9,11,.55) 100%),
+    linear-gradient(to right,rgba(8,9,11,.90) 0%,rgba(8,9,11,.62) 30%,rgba(8,9,11,.16) 60%,rgba(8,9,11,0) 80%),
+    radial-gradient(80% 60% at 50% 100%,rgba(201,162,39,.08),transparent 70%);
+}
+.snd{
+  position:absolute;right:46px;top:92px;z-index:3;
+  display:inline-flex;align-items:center;gap:10px;
+  padding:9px 15px;border:1px solid rgba(232,220,200,.26);
+  background:rgba(8,9,11,.32);backdrop-filter:blur(6px);
+  color:#CDC4B4;font-size:10.5px;letter-spacing:.22em;
+  cursor:pointer;transition:.3s;font-family:inherit;
+}
+.snd:hover{border-color:var(--gold);color:var(--gold)}
+.snd .wave{display:inline-flex;align-items:flex-end;gap:2px;height:9px}
+.snd .wave i{width:2px;background:currentColor;display:block;animation:wv 1s infinite ease-in-out}
+.snd .wave i:nth-child(1){height:4px;animation-delay:0s}
+.snd .wave i:nth-child(2){height:9px;animation-delay:.15s}
+.snd .wave i:nth-child(3){height:6px;animation-delay:.3s}
+.snd.off .wave i{animation-play-state:paused;height:3px}
+@keyframes wv{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
+@media(max-width:980px){.snd{right:22px;bottom:auto;top:74px}}
+.hero-inner{position:relative;z-index:2;width:100%}
+.hero .meta-line{
+  font-size:11px;letter-spacing:.3em;color:var(--gold);
+  text-transform:uppercase;margin-bottom:30px;
+  display:flex;gap:20px;flex-wrap:wrap;align-items:center;
+}
+.hero .meta-line span{opacity:.85}
+.hero .meta-line i{width:1px;height:10px;background:var(--gold);opacity:.4;font-style:normal}
+h1{
+  font-family:"Noto Serif SC","Source Han Serif SC",serif;
+  font-weight:700;font-size:clamp(44px,7.4vw,96px);
+  line-height:1.06;letter-spacing:.06em;
+  text-shadow:0 4px 60px rgba(0,0,0,.6);
+}
+h1 em{font-style:normal;color:var(--gold)}
+.hero .sub{
+  margin-top:26px;font-size:14px;letter-spacing:.18em;color:#C8BFB0;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+}
+.hero .sub b{font-weight:400;color:var(--ink)}
+.hero-bottom{
+  margin-top:66px;display:flex;justify-content:space-between;
+  align-items:flex-end;gap:40px;flex-wrap:wrap;
+  border-top:1px solid var(--line);padding-top:26px;
+}
+.facts{display:flex;gap:52px;flex-wrap:wrap}
+.fact .n{
+  font-family:"Inter",sans-serif;font-weight:200;font-size:30px;
+  letter-spacing:.02em;color:var(--ink);
+}
+.fact .n small{font-size:13px;letter-spacing:.1em;color:var(--ink-dim);margin-left:4px}
+.fact .k{font-size:10.5px;letter-spacing:.26em;color:var(--ink-dim);margin-top:8px;text-transform:uppercase}
+.play-btn{
+  display:inline-flex;align-items:center;gap:14px;
+  border:1px solid rgba(201,162,39,.55);color:var(--gold);
+  padding:14px 26px;font-size:11.5px;letter-spacing:.26em;
+  text-transform:uppercase;transition:.35s;white-space:nowrap;
+}
+.play-btn:hover{background:var(--gold);color:#08090B;border-color:var(--gold)}
+.play-btn .dot{width:6px;height:6px;background:currentColor;border-radius:50%}
+
+/* ---------- 概览 ---------- */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.about-grid .lead{font-size:16px}
+.about-quote{
+  font-family:"Noto Serif SC",serif;font-size:22px;line-height:1.85;
+  color:var(--ink);letter-spacing:.03em;
+  border-left:2px solid var(--gold);padding-left:26px;
+}
+.about-quote span{display:block;font-size:12px;letter-spacing:.24em;
+  color:var(--ink-dim);margin-top:20px;font-family:"Inter",sans-serif;}
+
+/* ---------- 结构表 ---------- */
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl thead th{
+  text-align:left;font-weight:400;font-size:10.5px;letter-spacing:.24em;
+  color:var(--ink-dim);text-transform:uppercase;
+  padding:0 16px 16px 0;border-bottom:1px solid var(--line);
+}
+.tbl tbody td{
+  padding:22px 16px 22px 0;border-bottom:1px solid rgba(232,220,200,.07);
+  vertical-align:top;color:#AFA69A;line-height:1.7;
+}
+.tbl tbody tr:hover td{background:rgba(232,220,200,.025)}
+.tbl .tc{font-family:"Inter",sans-serif;font-weight:200;color:var(--gold);
+  letter-spacing:.06em;white-space:nowrap;font-size:13px}
+.tbl .seg{color:var(--ink);font-family:"Noto Serif SC",serif;font-size:15px;letter-spacing:.06em;white-space:nowrap}
+.tbl .kw{color:var(--cyan);font-size:12.5px;letter-spacing:.08em}
+.tbl .kw.mute{color:var(--ink-dim)}
+
+/* ---------- 关键词卡 ---------- */
+.kw-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--line)}
+.kw-card{background:var(--bg);padding:0;position:relative;overflow:hidden}
+.kw-card .ph{height:300px;overflow:hidden;position:relative}
+.kw-card .ph img{transition:transform 1.2s cubic-bezier(.2,.8,.2,1);filter:saturate(.92)}
+.kw-card:hover .ph img{transform:scale(1.05)}
+.kw-card .ph::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(8,9,11,.95),rgba(8,9,11,.1) 60%)}
+.kw-card .tx{padding:26px 32px 34px;position:relative;margin-top:-70px;z-index:2}
+.kw-card .idx{
+  font-family:"Inter",sans-serif;font-weight:200;font-size:11px;
+  letter-spacing:.3em;color:var(--gold);margin-bottom:12px;
+}
+.kw-card h3{
+  font-family:"Noto Serif SC",serif;font-size:22px;font-weight:600;
+  letter-spacing:.14em;margin-bottom:12px;
+}
+.kw-card p{font-size:13.5px;line-height:1.9;color:#A49B8E}
+
+/* ---------- 图片阵列 ---------- */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.shot{position:relative;overflow:hidden;background:var(--bg2);aspect-ratio:16/9}
+.shot img{transition:transform 1.1s cubic-bezier(.2,.8,.2,1),filter .6s;filter:saturate(.95)}
+.shot:hover img{transform:scale(1.04);filter:saturate(1.08)}
+.shot .cap{
+  position:absolute;left:0;right:0;bottom:0;padding:34px 16px 13px;
+  font-size:11px;letter-spacing:.14em;color:#D9D0C1;
+  background:linear-gradient(to top,rgba(6,7,8,.88),transparent);
+  opacity:0;transform:translateY(6px);transition:.45s;
+  display:flex;justify-content:space-between;gap:10px;
+}
+.shot:hover .cap{opacity:1;transform:none}
+.shot .cap em{font-style:normal;color:var(--gold);letter-spacing:.2em;font-size:10px}
+.tall .shot{aspect-ratio:4/3}
+
+/* ---------- 播放 ---------- */
+.player{position:relative;background:#000;border:1px solid var(--line);overflow:hidden}
+.player video{width:100%;display:block;aspect-ratio:16/9;background:#000}
+
+/* ---------- 流程 ---------- */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid var(--line)}
+.flow .step{padding:34px 22px 0 0;border-right:1px solid rgba(232,220,200,.07);position:relative}
+.flow .step:last-child{border-right:none}
+.flow .step .num{
+  font-family:"Inter",sans-serif;font-weight:200;font-size:12px;
+  color:var(--gold);letter-spacing:.2em;margin-bottom:18px;
+}
+.flow .step h4{font-size:15px;font-weight:500;letter-spacing:.08em;color:var(--ink);margin-bottom:12px}
+.flow .step p{font-size:12.5px;line-height:1.85;color:#98907F}
+.flow .step .ai{
+  display:inline-block;margin-top:14px;font-size:9.5px;letter-spacing:.2em;
+  color:var(--cyan);border:1px solid rgba(95,211,243,.35);padding:4px 8px;
+}
+
+/* ---------- 影片语言 ---------- */
+.lang{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:10px}
+.lang div h4{
+  font-family:"Noto Serif SC",serif;font-size:17px;letter-spacing:.1em;
+  color:var(--ink);margin-bottom:16px;padding-bottom:14px;
+  border-bottom:1px solid var(--line);
+}
+.lang div p{font-size:13.5px;line-height:2;color:#A49B8E}
+.swatches{display:flex;gap:8px;margin-top:26px}
+.chip{width:44px;flex:0 0 auto}
+.chip i{display:block;height:34px;border-radius:1px}
+.chip span{display:block;margin-top:7px;font-size:8px;letter-spacing:.06em;
+  color:var(--ink-dim);font-family:"Inter",sans-serif;line-height:1.4}
+
+/* ---------- 署名 ---------- */
+.credit{display:grid;grid-template-columns:1fr 1fr;gap:0 80px}
+.credit .row{
+  display:flex;justify-content:space-between;align-items:baseline;gap:20px;
+  padding:16px 0;border-bottom:1px solid rgba(232,220,200,.07);
+}
+.credit .row .r{font-size:12px;letter-spacing:.18em;color:var(--ink-dim)}
+.credit .row .v{font-size:14px;color:var(--ink);letter-spacing:.06em}
+.credit .row .v.pending{color:#6E675C;font-style:italic;letter-spacing:.04em}
+
+footer{border-top:1px solid var(--line);padding:70px 0 60px}
+.foot-inner{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:30px}
+.foot-inner .big{
+  font-family:"Noto Serif SC",serif;font-size:clamp(22px,3vw,34px);
+  letter-spacing:.1em;line-height:1.5;
+}
+.foot-inner .sm{font-size:11px;letter-spacing:.24em;color:var(--ink-dim);text-transform:uppercase;line-height:2.2;text-align:right}
+
+/* ---------- 动效 ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- 响应 ---------- */
+@media(max-width:980px){
+  .wrap{padding:0 26px}
+  section{padding:90px 0}
+  .about-grid,.credit{grid-template-columns:1fr;gap:44px}
+  .kw-grid,.grid-2,.grid-3,.lang{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .flow .step{border-right:none;border-bottom:1px solid rgba(232,220,200,.07);padding:26px 0}
+  .facts{gap:30px}
+  .topbar{padding:14px 20px}
+  .topbar .right{display:none}
+  .kw-card .ph{height:220px}
+}
+@media print{
+  body{background:#08090B;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .topbar,.progress{display:none}
+  section{padding:56px 0;break-inside:auto}
+  .hero{height:auto;min-height:0;padding:110px 0 50px}
+  .reveal{opacity:1;transform:none}
+  .shot .cap{opacity:1;transform:none}
+  .kw-card,.shot,.flow .step,.credit,.tbl tr{break-inside:avoid}
+  .sec-head{break-after:avoid}
+  h2,h3,h4{break-after:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="topbar">
+  <div class="brand">王嘉睿 · 作品集</div>
+  <div class="right">
+    <span>Promotional Film</span>
+    <span>02'26"</span>
+    <a href="#watch" style="color:var(--gold)">观看成片 →</a>
+  </div>
+</div>
+
+<!-- ================= 封面 ================= -->
+<header class="hero">
+  <div class="hero-bg">
+    <video id="heroFilm" autoplay muted playsinline preload="auto" poster="../assets/cases/02-kuayue-43f78a7e72003097.jpg">
+    </video>
+  </div>
+  <button class="snd off" id="sndBtn" type="button" aria-label="开启声音">
+    <span class="wave"><i></i><i></i><i></i></span><span id="sndLabel">开启声音</span>
+  </button>
+  <div class="hero-inner wrap">
+    <div class="meta-line">
+      <span>三亚学院 · 形象宣传片</span><i></i>
+      <span>片长 02'26"</span><i></i>
+      <span>导演版 / 2026</span>
+    </div>
+    <h1>跨越山海<br><em>闪耀世界</em></h1>
+    <div class="sub">
+      <b>主创 · 编剧 / 导演 / 分镜 / AI 视觉生成 / 剪辑 / 调色</b>
+      <span>实拍 + AI 生成 · 双线叙事</span>
+    </div>
+
+    <div class="hero-bottom">
+      <div class="facts">
+        <div class="fact"><div class="n">02<small>′</small>26<small>″</small></div><div class="k">片长</div></div>
+        <div class="fact"><div class="n">09<small>段</small></div><div class="k">叙事结构</div></div>
+        <div class="fact"><div class="n">05<small>个</small></div><div class="k">关键词</div></div>
+        <div class="fact"><div class="n">02<small>条</small></div><div class="k">影像线</div></div>
+      </div>
+      <a class="play-btn" href="#watch"><span class="dot"></span>观看成片</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 01 项目阐述 ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">01 / Overview</div>
+      <h2>一个十八岁的人，<br>为什么把四年交给这里<span class="en">The Brief</span></h2>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="lead">
+          这是一支校园形象宣传片。它不打算罗列办学指标，只回答一个问题：一个十八岁的人，为什么要把四年交给这里。<br><br>
+          我把整支片子处理成一次「选择的证明」。开篇先用宇宙地平线、眼中的芯片这类超现实镜头，把「远方」从形容词变成可以看见的空间；随后用五个关键词——<b style="color:var(--ink);font-weight:400">自由、个性、三校区融通、新生、成长</b>——把抽象的教育理念逐条翻译成具体的青春现场。<br><br>
+          实拍负责可信，AI 生成负责想象力。两条线在剪辑台上交织成同一种语气：不讲道理，先给画面；等观众信了，旁白才开口。
+        </p>
+      </div>
+      <div class="about-quote reveal">
+        「我们不再是追光的少年，<br>而是蜕变成了星光，<br>足以照亮夜空。」
+        <span>— 片子后半段旁白 / 全片情绪支点</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 叙事结构 ================= -->
+<section id="structure" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">02 / Structure</div>
+      <h2>九段落，一条情绪曲线<span class="en">Nine Beats</span></h2>
+    </div>
+    <table class="tbl reveal">
+      <thead>
+        <tr>
+          <th style="width:110px">时间码</th>
+          <th style="width:110px">段落</th>
+          <th style="width:110px">关键词</th>
+          <th>叙事动作</th>
+          <th style="width:240px">影像手法</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="tc">00:00–00:14</td><td class="seg">序 · 远方</td><td class="kw mute">—</td>
+          <td>把「选择」放大到宇宙尺度，先立情绪不立信息</td><td>AI 生成：宇宙地平线 / 眼中的芯片</td></tr>
+        <tr><td class="tc">00:14–00:35</td><td class="seg">一 · 自由</td><td class="kw">自由</td>
+          <td>自由选择课程方向，项目制陪伴成长，每一步自己掌舵</td><td>AI 生成：深海、星云、光环与门</td></tr>
+        <tr><td class="tc">00:35–00:53</td><td class="seg">二 · 个性</td><td class="kw">个性</td>
+          <td>千人千面的教育理念，第二课堂与校园生活共生</td><td>实拍：白衣群像、航拍、椰林</td></tr>
+        <tr><td class="tc">00:53–01:02</td><td class="seg">三 · 融通</td><td class="kw">三校区融通</td>
+          <td>三校区融通布局，空间即资源</td><td>实拍航拍 + 数据大屏合成</td></tr>
+        <tr><td class="tc">01:02–01:27</td><td class="seg">四 · 新生</td><td class="kw">新生</td>
+          <td>国际化视野 · AI 助力 · 企业同行，成长不设限</td><td>AI 生成 × 实拍：AI 大脑、马拉松、沙滩赛场</td></tr>
+        <tr><td class="tc">01:27–01:44</td><td class="seg">五 · 成长</td><td class="kw">成长</td>
+          <td>椰风海韵为伴，书香热血同行，活成自己喜欢的模样</td><td>实拍：球场、海边、支教、毕业现场</td></tr>
+        <tr><td class="tc">01:44–01:58</td><td class="seg">蜕变</td><td class="kw mute">—</td>
+          <td>「我变了，我变得更勇敢了」——情绪集中释放</td><td>群像快剪 + 太空舱外长镜</td></tr>
+        <tr><td class="tc">01:58–02:19</td><td class="seg">成果</td><td class="kw mute">—</td>
+          <td>繁星计划、企业真实项目、升学考公考研多路并行</td><td>现场纪实：颁奖、论坛、宣讲</td></tr>
+        <tr><td class="tc">02:19–02:26</td><td class="seg">落版</td><td class="kw mute">—</td>
+          <td>选择三亚学院，选择光明的未来</td><td>校徽 + 地球，收在全片最暗一格</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= 03 五个关键词 ================= -->
+<section id="keywords">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">03 / Keywords</div>
+      <h2>把办学理念，<br>翻译成五个可看见的场景<span class="en">Five Keywords</span></h2>
+    </div>
+    <div class="kw-grid reveal">
+
+      <div class="kw-card">
+        <div class="ph"><img src="../assets/cases/02-kuayue-1619faf9a84616c9.jpg" alt="自由 · 深海"></div>
+        <div class="tx">
+          <div class="idx">KEY 01</div>
+          <h3>自 由</h3>
+          <p>自由选择课程方向，项目制引导陪伴成长。视觉上把「自由」交给水——深海、鱼群、无重力的悬浮，因为水是唯一不需要解释的自由隐喻。</p>
+        </div>
+      </div>
+
+      <div class="kw-card">
+        <div class="ph"><img src="../assets/cases/02-kuayue-29303f335992c84c.jpg" alt="个性 · 光环与分子式"></div>
+        <div class="tx">
+          <div class="idx">KEY 02</div>
+          <h3>个 性</h3>
+          <p>千人千面，每一份独特都被看见、被滋养。用一双手托起光环与分子式：个性不是被放任，而是被精确地托住。</p>
+        </div>
+      </div>
+
+      <div class="kw-card">
+        <div class="ph"><img src="../assets/cases/02-kuayue-acadbe469e1d381e.jpg" alt="融通 · 三校区航拍"></div>
+        <div class="tx">
+          <div class="idx">KEY 03</div>
+          <h3>三校区融通</h3>
+          <p>三校区融通布局，空间即资源。这一段只用航拍与数据大屏两种语法：一张是真实的土地，一张是被组织起来的土地。</p>
+        </div>
+      </div>
+
+      <div class="kw-card">
+        <div class="ph"><img src="../assets/cases/02-kuayue-dd53f957bf5568d4.jpg" alt="新生 · 马拉松现场"></div>
+        <div class="tx">
+          <div class="idx">KEY 04</div>
+          <h3>新 生</h3>
+          <p>中国大陆唯一亚热带滨海城市的馈赠，顶级赛事与国际盛会环绕。青春拥有无限试错与成长的可能——所以这里的镜头是动的、是热的。</p>
+        </div>
+      </div>
+
+      <div class="kw-card">
+        <div class="ph"><img src="../assets/cases/02-kuayue-37290ba0034c6246.jpg" alt="成长 · 草地五人"></div>
+        <div class="tx">
+          <div class="idx">KEY 05</div>
+          <h3>成 长</h3>
+          <p>椰风海韵为伴，书香热血同行。全片最不炫技的一段：草地、图书馆、球场、毕业合影，把镜头彻底交还给人。</p>
+        </div>
+      </div>
+
+      <div class="kw-card">
+        <div class="ph"><img src="../assets/cases/02-kuayue-db86a0fb70385173.jpg" alt="蜕变 · 太空舱外"></div>
+        <div class="tx">
+          <div class="idx">FINALE</div>
+          <h3>蜕 变</h3>
+          <p>「我们不再是追光的少年，而是蜕变成了星光。」太空舱外的长镜把前面积累的所有仰望一次性兑现，然后落回地球与校徽。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 AI 视觉资产 ================= -->
+<section id="ai" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">04 / AI Visual Assets</div>
+      <h2>AI 生成：<br>承担实拍拍不到的那部分<span class="en">Generated Frames</span></h2>
+      <p class="lead" style="max-width:660px;margin-top:26px">
+        校园里没有深海，没有星云，也没有能被拍到的「远方」。这些镜头由 AI 逐帧生成，
+        再按分镜回填进时间线——它们是情绪的地基，不是特效的炫技。
+      </p>
+    </div>
+    <div class="grid-3 reveal">
+      <div class="shot"><img src="../assets/cases/02-kuayue-aaf82de2a7a95602.jpg" alt=""><div class="cap"><span>眼中的芯片</span><em>序</em></div></div>
+      <div class="shot"><img src="../assets/cases/02-kuayue-1fee88404a95483d.jpg" alt=""><div class="cap"><span>星云中行走</span><em>自由</em></div></div>
+      <div class="shot"><img src="../assets/cases/02-kuayue-1619faf9a84616c9.jpg" alt=""><div class="cap"><span>深海 · 鱼群与悬浮</span><em>自由</em></div></div>
+      <div class="shot"><img src="../assets/cases/02-kuayue-77dde5f915add507.jpg" alt=""><div class="cap"><span>手托光环</span><em>个性</em></div></div>
+      <div class="shot"><img src="../assets/cases/02-kuayue-49ecb3533e90bc66.jpg" alt=""><div class="cap"><span>海面上的红门</span><em>个性</em></div></div>
+      <div class="shot"><img src="../assets/cases/02-kuayue-a6b89f4b263a5240.jpg" alt=""><div class="cap"><span>蓝色光环门</span><em>融通</em></div></div>
+      <div class="shot"><img src="../assets/cases/02-kuayue-1ac702c6f47903a3.jpg" alt=""><div class="cap"><span>机械臂细节</span><em>转场</em></div></div>
+      <div class="shot"><img src="../assets/cases/02-kuayue-db86a0fb70385173.jpg" alt=""><div class="cap"><span>太空舱外</span><em>蜕变</em></div></div>
+      <div class="shot"><img src="../assets/cases/02-kuayue-472fb1efc50cfa38.jpg" alt=""><div class="cap"><span>落版 · 地球与校徽</span><em>尾声</em></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 实拍调度 ================= -->
+<section id="live">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">05 / Live Action</div>
+      <h2>实拍：<br>让每一句承诺都有出处<span class="en">On Location</span></h2>
+      <p class="lead" style="max-width:660px;margin-top:26px">
+        AI 负责想象力，实拍负责可信度。课堂、机房、球场、志愿服务、毕业典礼、行业论坛——
+        这些场景必须是真的，因为观众要拿它们去验证前面所有的漂亮话。
+      </p>
+    </div>
+    <div class="grid-3 reveal">
+      <div class="shot"><img src="../assets/cases/02-kuayue-f94a1efce11f5eb9.jpg" alt=""><div class="cap"><span>校门 · 两个背影</span><em>序</em></div></div>
+      <div class="shot"><img src="../assets/cases/02-kuayue-63cdb359bca8bd35.jpg" alt=""><div class="cap"><span>教室 · 仰望</span><em>自由</em></div></div>
+      <div class="shot"><img src="../assets/cases/02-kuayue-0328e99db6133842.jpg" alt=""><div class="cap"><span>白衣群像 · 台阶</span><em>个性</em></div></div>
+      <div class="shot"><img src="../assets/cases/02-kuayue-c3057aca28c5ee65.jpg" alt=""><div class="cap"><span>椰林 · 校旗</span><em>个性</em></div></div>
+      <div class="shot"><img src="../assets/cases/02-kuayue-7fc08cfe5a7d4102.jpg" alt=""><div class="cap"><span>机房 · 深夜</span><em>新生</em></div></div>
+      <div class="shot"><img src="../assets/cases/02-kuayue-abd35577060f6b63.jpg" alt=""><div class="cap"><span>数据大屏</span><em>融通</em></div></div>
+      <div class="shot"><img src="../assets/cases/02-kuayue-fa5d759a7aa577ca.jpg" alt=""><div class="cap"><span>沙滩排球</span><em>成长</em></div></div>
+      <div class="shot"><img src="../assets/cases/02-kuayue-819dc4860fadf3a8.jpg" alt=""><div class="cap"><span>图书馆</span><em>成长</em></div></div>
+      <div class="shot"><img src="../assets/cases/02-kuayue-755ef39a29aebc40.jpg" alt=""><div class="cap"><span>繁星计划 · 启动仪式</span><em>成果</em></div></div>
+      <div class="shot"><img src="../assets/cases/02-kuayue-7eb07f509c0abd96.jpg" alt=""><div class="cap"><span>火炬手</span><em>新生</em></div></div>
+      <div class="shot"><img src="../assets/cases/02-kuayue-4f64c2ffbc7b5c4f.jpg" alt=""><div class="cap"><span>毕业合影</span><em>成果</em></div></div>
+      <div class="shot"><img src="../assets/cases/02-kuayue-ab360d486461aef9.jpg" alt=""><div class="cap"><span>海湾城市 · 航拍</span><em>新生</em></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 影像语言 ================= -->
+<section id="language" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">06 / Visual Language</div>
+      <h2>一套统一的语法<span class="en">Look &amp; Rhythm</span></h2>
+    </div>
+    <div class="lang reveal">
+      <div>
+        <h4>色彩：冷蓝为骨，暖金为魂</h4>
+        <p>实拍素材统一往 AI 镜头的色温上靠：暗部压向青蓝，高光留给暖金。这样当画面从教室切进星云时，观众不会觉得换了部片子。</p>
+        <div class="swatches">
+          <div class="chip"><i style="background:#08131C"></i><span>08131C<br>暗部</span></div>
+          <div class="chip"><i style="background:#123A52"></i><span>123A52<br>中调</span></div>
+          <div class="chip"><i style="background:#5FD3F3"></i><span>5FD3F3<br>冷光</span></div>
+          <div class="chip"><i style="background:#7B5CFF"></i><span>7B5CFF<br>超现实</span></div>
+          <div class="chip"><i style="background:#C9A227"></i><span>C9A227<br>暖金</span></div>
+          <div class="chip"><i style="background:#E8DCC8"></i><span>E8DCC8<br>肤色</span></div>
+        </div>
+      </div>
+      <div>
+        <h4>镜头：把「仰望」当作动词</h4>
+        <p>全片反复使用低角度与主观视角。仰望不是姿态，是这部剧的动作本身——仰望星空、仰望讲台、仰望未来，最后镜头反转，让少年自己成为被仰望的光。</p>
+      </div>
+      <div>
+        <h4>节奏：每 8–10 秒一个落点</h4>
+        <p>旁白不铺满。每个关键词先用 20 秒左右的画面建立空间，再让旁白用一句话点题，然后迅速切走。留白的地方交给音乐和环境声。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 创作流程 ================= -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">07 / Process</div>
+      <h2>从一句话到 4099 帧<span class="en">Workflow</span></h2>
+    </div>
+    <div class="flow reveal">
+      <div class="step">
+        <div class="num">01</div>
+        <h4>立意与脚本</h4>
+        <p>把招生简章拆成「五个选择理由」，先定情绪曲线，再定信息点。</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h4>分镜与视觉设定</h4>
+        <p>为每个关键词定一个空间隐喻：海、星云、门、光环、太空。先画情绪，再画构图。</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h4>实拍采集</h4>
+        <p>校园、课堂、赛事、志愿服务、毕业与论坛现场，按分镜缺口逐一补齐。</p>
+      </div>
+      <div class="step">
+        <div class="num">04</div>
+        <h4>AI 视觉生成</h4>
+        <p>概念镜头逐个生成、筛选、回填。不合格的重跑，直到色调与实拍能对齐。</p>
+        <span class="ai">AI ASSISTED</span>
+      </div>
+      <div class="step">
+        <div class="num">05</div>
+        <h4>剪辑 · 调色 · 声音</h4>
+        <p>双线交织成一条时间线，统一色温，旁白压节奏，落版收在最暗一格。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 观看 ================= -->
+<section id="watch" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">08 / The Film</div>
+      <h2>成片 · 02'26"<span class="en">Watch</span></h2>
+    </div>
+    <div class="player reveal">
+      <video controls preload="metadata" poster="../assets/cases/02-kuayue-43f78a7e72003097.jpg">
+        </video>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 署名 ================= -->
+<section id="credit" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">09 / Credits</div>
+      <h2>一人多岗，<br>从头到尾的同一个人<span class="en">Credits</span></h2>
+    </div>
+    <div class="credit reveal">
+      <div>
+        <div class="row"><span class="r">主创 / 导演</span><span class="v">王嘉睿</span></div>
+        <div class="row"><span class="r">编剧 · 旁白文本</span><span class="v">王嘉睿</span></div>
+        <div class="row"><span class="r">分镜 · 视觉设定</span><span class="v">王嘉睿</span></div>
+        <div class="row"><span class="r">AI 视觉生成</span><span class="v">王嘉睿</span></div>
+        <div class="row"><span class="r">剪辑</span><span class="v">王嘉睿</span></div>
+        <div class="row"><span class="r">调色</span><span class="v">王嘉睿</span></div>
+      </div>
+      <div>
+        <div class="row"><span class="r">摄影</span><span class="v pending">协作位 · 待补</span></div>
+        <div class="row"><span class="r">出镜</span><span class="v pending">校内师生 · 协作</span></div>
+        <div class="row"><span class="r">音乐 / 音效</span><span class="v pending">授权说明 · 待补</span></div>
+        <div class="row"><span class="r">旁白</span><span class="v pending">待补</span></div>
+        <div class="row"><span class="r">出品</span><span class="v pending">待补</span></div>
+        <div class="row"><span class="r">年份</span><span class="v">2026</span></div>
+      </div>
+    </div>
+    <p class="lead reveal" style="margin-top:56px;max-width:720px;font-size:13px;color:#7E776C">
+      说明：标注「待补」的项为协作环节，拍摄完成后按实际情况填写；若为独立完成，可直接改为本人署名后删除该行。
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="big">选择这里，<br>选择光明的未来。</div>
+    <div class="sm">
+      王嘉睿 · 作品集 2026<br>
+      Promotional Film / AI Visual / Directing<br>
+      02'26" · 28fps · 4099 frames<br>
+    </div>
+  </div>
+</footer>
+
+<script>window.PORTFOLIO_FILM="../assets/cases/02-kuayue-cd66f8ab44fde83c.mp4";</script>
+<script>document.querySelectorAll("video").forEach(v => v.src = window.PORTFOLIO_FILM);</script>
+<script>
+// 滚动进度
+const bar = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const p = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100;
+  bar.style.width = p + '%';
+}, {passive:true});
+
+// 进入视口淡入
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- 封面：打开即自动播放 ---------- */
+const heroFilm = document.getElementById('heroFilm');
+const sndBtn   = document.getElementById('sndBtn');
+const sndLabel = document.getElementById('sndLabel');
+const watchSec = document.getElementById('watch');
+const watchVideo = watchSec ? watchSec.querySelector('video') : null;
+let watchInView = false;
+
+function tryPlay(v){ if(!v) return; const p = v.play(); if(p && p.catch) p.catch(()=>{}); }
+
+// 静音自动播放（浏览器允许）；被拦截时等首次交互再启动
+// 从 9.5s 起播：跳过原片自带的手写片名卡，避免与封面标题撞字
+const HERO_START = 9.5;
+function seekHero(){ try { heroFilm.currentTime = HERO_START; } catch(e){} }
+if (heroFilm.readyState >= 1) seekHero();
+else heroFilm.addEventListener('loadedmetadata', seekHero, {once:true});
+heroFilm.addEventListener('ended', () => { seekHero(); tryPlay(heroFilm); });
+tryPlay(heroFilm);
+document.addEventListener('pointerdown', () => {
+  if (!watchInView && heroFilm && heroFilm.paused) tryPlay(heroFilm);
+}, {passive:true});
+
+if (sndBtn) {
+  sndBtn.addEventListener('click', () => {
+    const willMute = !heroFilm.muted;
+    heroFilm.muted = willMute;
+    sndBtn.classList.toggle('off', willMute);
+    sndLabel.textContent = willMute ? '开启声音' : '静音';
+    tryPlay(heroFilm);
+  });
+}
+
+// 进入成片段：封面让位，成片接管；离开则回到封面循环
+if (watchSec && watchVideo) {
+  new IntersectionObserver((es) => {
+    es.forEach(e => {
+      watchInView = e.isIntersecting;
+      if (e.isIntersecting) {
+        heroFilm.pause();
+        watchVideo.muted = false;
+        watchVideo.play().catch(() => {
+          watchVideo.muted = true;
+          watchVideo.play().catch(()=>{});
+        });
+      } else {
+        watchVideo.pause();
+        tryPlay(heroFilm);
+      }
+    });
+  }, {threshold: 0.45}).observe(watchSec);
+}
+</script>
+
+<style id="__bk_style">
+#__bk{position:fixed;left:18px;bottom:18px;z-index:2147483646;
+display:inline-flex;align-items:center;gap:7px;padding:9px 15px 9px 13px;
+border-radius:999px;background:rgba(8,7,10,.84);border:1px solid rgba(201,162,39,.36);
+color:#E4BE5E;font:500 11px/1 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+letter-spacing:.12em;text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+opacity:.62;transition:opacity .3s ease,transform .3s ease,box-shadow .3s ease;
+box-shadow:0 6px 22px rgba(0,0,0,.5);cursor:pointer}
+#__bk:hover{opacity:1;transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.6);border-color:rgba(201,162,39,.7)}
+#__bk b{font-weight:400;font-size:13px;line-height:1;transform:translateY(-.5px)}
+@media print{#__bk{display:none!important}}
+</style>
+<a id="__bk" href="../projects/02-kuayue.html">← 返回项目详情</a>
+</body>
+</html>
